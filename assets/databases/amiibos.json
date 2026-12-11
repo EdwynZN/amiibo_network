@@ -13109,7 +13109,20 @@
       "jp": "20261020",
       "na": null,
       "type": "Figure"
+    },
+    {
+      "key": 965,
+      "id": null,
+      "amiiboSeries": "The Duskbloods Series",
+      "character": "Pteromus",
+      "gameSeries": "The Duskbloods",
+      "name": "Pteromus, Keeper of the House of Night",
+      "au": "2027",
+      "eu": "2027",
+      "jp": "2027",
+      "na": "2027",
+      "type": "Figure"
     }
   ],
-  "lastUpdated": "2026-11-25T08:00:00.000Z"
+  "lastUpdated": "2026-12-12T09:00:00.000Z"
 }
