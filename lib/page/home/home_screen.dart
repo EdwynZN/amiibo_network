@@ -12,6 +12,7 @@ import 'package:amiibo_network/page/home/widget/screenshot_fab_widget.dart';
 import 'package:amiibo_network/page/search/search_screen.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/routes/route_transitions.dart';
+import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/utils/preferences_constants.dart';
 import 'package:amiibo_network/shared/utils/tablet_utils.dart';
 import 'package:amiibo_network/shared/widget/dash_menu.dart';
@@ -189,7 +190,7 @@ class HomeScreenState extends ConsumerState<HomeScreen>
           child: CustomScrollView(
             slivers: [
               SliverSafeArea(sliver: HomeBodyStats()),
-              SliverGap(72.0),
+              sliverGap72,
             ],
           ),
         ),

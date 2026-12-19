@@ -53,9 +53,9 @@ class DetailScreen extends ConsumerWidget {
         slivers: [
           if (showOwnerCategories) ...const [
             SliverToBoxAdapter(child: AmiiboCard()),
-            SliverGap(12.0),
+            sliverGap12,
             PreferencesSliver(),
-            SliverGap(12),
+            sliverGap12,
           ] else
             SliverToBoxAdapter(child: _AmiiboCard()),
           const SliverPadding(

@@ -54,3 +54,4 @@ const sliverGap20 = SliverGap(20);
 const sliverGap24 = SliverGap(24);
 const sliverGap32 = SliverGap(32);
 const sliverGap48 = SliverGap(48);
+const sliverGap72 = SliverGap(72);

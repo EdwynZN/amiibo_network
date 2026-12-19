@@ -3,7 +3,7 @@ import 'package:amiibo_network/page/detail/detail_screen.dart';
 import 'package:amiibo_network/page/detail/provider/asset_id_provider.dart';
 import 'package:amiibo_network/page/home/home_screen.dart';
 import 'package:amiibo_network/page/settings/settings_screen.dart';
-import 'package:amiibo_network/page/splash_screen.dart';
+import 'package:amiibo_network/page/splash/splash_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
