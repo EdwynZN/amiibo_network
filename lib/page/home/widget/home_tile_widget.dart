@@ -6,7 +6,6 @@ import 'package:amiibo_network/page/home/model/selection.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/utils/amiibo_asset_util.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';
-import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -71,7 +70,7 @@ class _AnimatedSelectionState<T extends AnimatedSelection>
             size: size,
             attributes: amiibo.userAttributes,
           ),
-          const Gap(4.0),
+          gap4,
           WishButton(
             amiiboId: id,
             isLock: disable,

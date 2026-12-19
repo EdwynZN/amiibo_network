@@ -1,12 +1,11 @@
+import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:amiibo_network/entity/affiliation_product/domain/model/affiliation_link_read_model.dart';
 import 'package:amiibo_network/entity/affiliation_product/presentation/controller/amazon_afilliation_provider.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
-import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/utils/result_wrapper.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sliver_tools/sliver_tools.dart';
 
 Future<ResultWrapper<AffiliationLinkReadModel?>?> amazonLinkBottomSheet(
@@ -103,7 +102,7 @@ class _AmazonSiteDraggableSheet extends ConsumerWidget {
                 child: list.when(
                   data: (data) {
                     return SliverList.separated(
-                      separatorBuilder: (context, index) => const Gap(8.0),
+                      separatorBuilder: (context, index) => gap8,
                       itemBuilder: (context, index) {
                         final affiliation = data[index];
                         return ListTile(

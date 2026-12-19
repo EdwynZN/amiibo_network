@@ -1,9 +1,9 @@
 import 'package:amiibo_network/entity/amiibo_info/model/amiibo_user_collection_attributes.dart';
 import 'package:amiibo_network/page/detail/widget/user_preferences_card.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
+import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/utils/string_extensions.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OwnedButtomSheet extends HookWidget {
@@ -46,7 +46,7 @@ class OwnedButtomSheet extends HookWidget {
                   isDisabled: false,
                   width: 96.0,
                 ),
-                const Gap(12.0),
+                gap12,
                 ColumnButton(
                   textController: boxedTextController,
                   title: translate.boxed,
@@ -56,7 +56,7 @@ class OwnedButtomSheet extends HookWidget {
               ],
             ),
           ),
-          const Gap(16.0),
+          gap16,
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Row(
@@ -68,7 +68,7 @@ class OwnedButtomSheet extends HookWidget {
                     child: Text(localizations.cancelButtonLabel),
                   ),
                 ),
-                const Gap(24.0),
+                gap24,
                 Expanded(
                   child: ElevatedButton(
                     onPressed: () {

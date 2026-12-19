@@ -5,13 +5,13 @@ import 'package:amiibo_network/app/state/user_preferences/preferences_provider.d
 import 'package:amiibo_network/app/state/search/query_provider.dart';
 import 'package:amiibo_network/app/state/theme/theme_provider.dart';
 import 'package:amiibo_network/shared/utils/format_color_on_theme.dart';
+import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/utils/theme_extensions.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:amiibo_network/template/theme_widget.dart';
 import 'package:amiibo_network/shared/domain/model/amiibo_category_enum.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:flutter/services.dart';
-import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:amiibo_network/template/selected_chip.dart';
@@ -159,7 +159,7 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                                 ),
                                 selected: isCustom,
                               ),
-                              const Gap(4.0),
+                              gap4,
                               ListTile(
                                 onTap: () => _onTapTile(.Owned),
                                 leading: const Icon(iconOwned),
@@ -176,7 +176,7 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                                     preferencesExtension.onOwnPrimary,
                                 selected: isOwned,
                               ),
-                              const Gap(4.0),
+                              gap4,
                               ListTile(
                                 onTap: () => _onTapTile(.Wishlist),
                                 leading: const Icon(iconWished),
@@ -193,7 +193,7 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                                     preferencesExtension.onWishPrimary,
                                 selected: isWishlist,
                               ),
-                              const Gap(4.0),
+                              gap4,
                               ListTile(
                                 onTap: () => _onTapTile(.All),
                                 leading: const Icon(Icons.all_inclusive),
@@ -206,7 +206,7 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                                 selected: isAll,
                               ),
                               if (isFiguresShown) ...[
-                                const Gap(4.0),
+                                gap4,
                                 HookConsumer(
                                   builder: (context, ref, child) {
                                     final snapshot = ref.watch(figuresProvider);
@@ -264,7 +264,7 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                                 ),
                               ],
                               if (isCardsShown) ...[
-                                const Gap(4.0),
+                                gap4,
                                 HookConsumer(
                                   builder: (context, ref, child) {
                                     final snapshot = ref.watch(cardsProvider);

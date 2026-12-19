@@ -8,7 +8,6 @@ import 'package:amiibo_network/shared/resources/resources.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/widget/feature_disable_message_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const FeatureListWidget({super.key}) extends ConsumerWidget {
@@ -83,7 +82,7 @@ class const FeatureListWidget({super.key}) extends ConsumerWidget {
                           title: translate.amiibo_type.toUpperCase(),
                         ),
                       ),
-                      const Gap(8.0),
+                      gap8,
                       Consumer(
                         builder: (context, ref, _) {
                           final category = ref.watch(hiddenCategoryProvider);

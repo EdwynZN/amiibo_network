@@ -18,7 +18,6 @@ import 'package:amiibo_network/shared/utils/tablet_utils.dart';
 import 'package:amiibo_network/shared/widget/dash_menu.dart';
 import 'package:amiibo_network/shared/widget/markdown_widget.dart';
 import 'package:flutter/rendering.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';

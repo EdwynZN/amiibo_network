@@ -4,7 +4,6 @@ import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/resources/resources.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/widget/feature_disable_message_card.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -76,7 +75,7 @@ class _BottomSheetSort extends StatelessWidget {
                       return SliverList(
                         delegate: SliverChildListDelegate([
                           child!,
-                          const Gap(8.0),
+                          gap8,
                           const FeatureDisableMessageCard(),
                           Consumer(
                             builder: (context, ref, _) {
@@ -101,7 +100,7 @@ class _BottomSheetSort extends StatelessWidget {
                               );
                             },
                           ),
-                          const Gap(8.0),
+                          gap8,
                           Padding(
                             padding: const EdgeInsets.symmetric(
                               vertical: 16.0,

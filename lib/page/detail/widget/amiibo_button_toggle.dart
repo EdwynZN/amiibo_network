@@ -7,9 +7,9 @@ import 'package:amiibo_network/feature/collection/application/input/update_colle
 import 'package:amiibo_network/feature/collection/infrastructure/configuration/configuration.dart';
 import 'package:amiibo_network/page/detail/widget/owned_bottom_sheet.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
+import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/utils/theme_extensions.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -57,7 +57,7 @@ class Buttons extends ConsumerWidget {
           attributes: value?.details.userAttributes,
           isLock: isLock,
         ),
-        const Gap(24.0),
+        gap24,
         WishButton(
           amiiboId: value?.id,
           isActive: value?.details.userAttributes is WishedUserAttributes,

@@ -4,8 +4,8 @@ import 'package:amiibo_network/shared/resources/resources.dart';
 import 'package:amiibo_network/app/state/amiibo/amiibo_information.dart';
 import 'package:amiibo_network/page/detail/widget/card_details.dart';
 import 'package:amiibo_network/shared/utils/amiibo_asset_util.dart';
+import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class AmiiboCard extends ConsumerWidget {
@@ -42,18 +42,15 @@ class AmiiboCard extends ConsumerWidget {
     );
 
     final Widget letf = ConstrainedBox(
-      constraints: const BoxConstraints.tightForFinite(
-        width: 120.0,
-        height: 200.0,
-      ),
+      constraints: const .tightForFinite(width: 120.0, height: 200.0),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          const Gap(2.0),
+        crossAxisAlignment: .center,
+        mainAxisAlignment: .center,
+        mainAxisSize: .min,
+        children: [
+          gap2,
           Flexible(child: asset),
-          const Gap(8.0),
+          gap8,
           Center(
             child: Container(
               margin: const EdgeInsets.symmetric(vertical: 4.0),
@@ -162,7 +159,7 @@ class _AmiiboInfo extends ConsumerWidget {
                   ),
                 ),
                 if (amiibo.amiiboSeries != amiibo.gameSeries) ...[
-                  const Gap(4.0),
+                  gap4,
                   Text(
                     amiibo.amiiboSeries,
                     maxLines: 2,
@@ -174,7 +171,7 @@ class _AmiiboInfo extends ConsumerWidget {
                     ),
                   ),
                 ],
-                const Gap(12.0),
+                gap12,
                 if (amiibo.au != null) ...[
                   RegionDetail(
                     amiibo.au!,
@@ -182,7 +179,7 @@ class _AmiiboInfo extends ConsumerWidget {
                     translate.au,
                     style: primaryTextTheme.bodyMedium,
                   ),
-                  const Gap(8.0),
+                  gap8,
                 ],
                 if (amiibo.eu != null) ...[
                   RegionDetail(
@@ -191,7 +188,7 @@ class _AmiiboInfo extends ConsumerWidget {
                     translate.eu,
                     style: primaryTextTheme.bodyMedium,
                   ),
-                  const Gap(8.0),
+                  gap8,
                 ],
                 if (amiibo.na != null) ...[
                   RegionDetail(
@@ -200,7 +197,7 @@ class _AmiiboInfo extends ConsumerWidget {
                     translate.na,
                     style: primaryTextTheme.bodyMedium,
                   ),
-                  const Gap(8.0),
+                  gap8,
                 ],
                 if (amiibo.jp != null) ...[
                   RegionDetail(
@@ -209,7 +206,7 @@ class _AmiiboInfo extends ConsumerWidget {
                     translate.au,
                     style: primaryTextTheme.bodyMedium,
                   ),
-                  const Gap(8.0),
+                  gap8,
                 ],
               ],
             );

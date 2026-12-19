@@ -7,11 +7,11 @@ import 'package:amiibo_network/entity/amiibo_info/model/amiibo_user_collection_a
 import 'package:amiibo_network/feature/amiibo/application/input/update_amiibo_user_attributes.dart';
 import 'package:amiibo_network/page/detail/widget/amiibo_button_toggle.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
+import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/utils/number_text_input_formatters.dart';
 import 'package:amiibo_network/shared/utils/theme_extensions.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -90,7 +90,7 @@ class UserPreferenceCard extends HookConsumerWidget {
             child: Row(
               children: [
                 Icon(attributes.icon, color: attributes.foregroundTitle),
-                const Gap(8.0),
+                gap8,
                 Text(
                   attributes.title,
                   style: theme.textTheme.titleLarge?.copyWith(

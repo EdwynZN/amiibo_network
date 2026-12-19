@@ -5,7 +5,6 @@ import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/resources/resources.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/widget/implicit_sort_direction_widget.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sliver_tools/sliver_tools.dart';
@@ -169,27 +168,27 @@ class _BottomSheetSort extends StatelessWidget {
                             value: OrderBy.Name,
                             title: Text(translate.sortName),
                           ),
-                          const Gap(4.0),
+                          gap4,
                           _SortListTile(
                             groupValue: order,
                             value: OrderBy.Owned,
                             title: Text(translate.owned),
                           ),
-                          const Gap(4.0),
+                          gap4,
                           _SortListTile(
                             groupValue: order,
                             value: OrderBy.Wishlist,
                             title: Text(translate.wished),
                           ),
                           if (canUseCardNumber) ...[
-                            const Gap(4.0),
+                            gap4,
                             _SortListTile(
                               groupValue: order,
                               value: OrderBy.CardNumber,
                               title: Text(translate.cardNumber),
                             ),
                           ],
-                          const Gap(4.0),
+                          gap4,
                           _SortListTile(
                             groupValue: order,
                             value: OrderBy.NA,
@@ -202,7 +201,7 @@ class _BottomSheetSort extends StatelessWidget {
                               semanticLabel: translate.na,
                             ),
                           ),
-                          const Gap(4.0),
+                          gap4,
                           _SortListTile(
                             groupValue: order,
                             value: OrderBy.EU,
@@ -215,7 +214,7 @@ class _BottomSheetSort extends StatelessWidget {
                               semanticLabel: translate.eu,
                             ),
                           ),
-                          const Gap(4.0),
+                          gap4,
                           _SortListTile(
                             groupValue: order,
                             value: OrderBy.JP,
@@ -234,7 +233,7 @@ class _BottomSheetSort extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const Gap(4.0),
+                          gap4,
                           _SortListTile(
                             groupValue: order,
                             value: OrderBy.AU,

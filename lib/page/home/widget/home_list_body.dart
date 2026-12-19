@@ -9,7 +9,6 @@ import 'package:amiibo_network/page/home/widget/home_tile_widget.dart';
 import 'package:amiibo_network/shared/utils/amiibo_asset_util.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -175,7 +174,7 @@ class const _LoadingTile() extends HookWidget {
               ),
             ),
           ),
-          const Gap(32),
+          gap32,
         ],
       ),
     );

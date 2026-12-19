@@ -145,7 +145,7 @@ class _AmiiboCard extends ConsumerWidget {
             ),
           ),
         ),
-        const Gap(4.0),
+        gap4,
         Center(
           child: Container(
             margin: const .symmetric(vertical: 4.0),
@@ -179,7 +179,7 @@ class _AmiiboCard extends ConsumerWidget {
             ),
           ),
         ),
-        const Gap(8.0),
+        gap8,
         const Buttons(),
       ],
     );
@@ -243,7 +243,7 @@ class _AmiiboInfo extends ConsumerWidget {
                   ),
                 ),
                 if (amiibo.amiiboSeries != amiibo.gameSeries) ...[
-                  const Gap(4.0),
+                  gap4,
                   Text(
                     amiibo.amiiboSeries,
                     maxLines: 2,
@@ -255,7 +255,7 @@ class _AmiiboInfo extends ConsumerWidget {
                     ),
                   ),
                 ],
-                const Gap(16.0),
+                gap16,
                 if (amiibo.au != null) ...[
                   RegionDetail(
                     amiibo.au!,
@@ -263,7 +263,7 @@ class _AmiiboInfo extends ConsumerWidget {
                     translate.au,
                     style: primaryTextTheme.bodyMedium,
                   ),
-                  const Gap(8.0),
+                  gap8,
                 ],
                 if (amiibo.eu != null) ...[
                   RegionDetail(
@@ -272,7 +272,7 @@ class _AmiiboInfo extends ConsumerWidget {
                     translate.eu,
                     style: primaryTextTheme.bodyMedium,
                   ),
-                  const Gap(8.0),
+                  gap8,
                 ],
                 if (amiibo.na != null) ...[
                   RegionDetail(
@@ -281,7 +281,7 @@ class _AmiiboInfo extends ConsumerWidget {
                     translate.na,
                     style: primaryTextTheme.bodyMedium,
                   ),
-                  const Gap(8.0),
+                  gap8,
                 ],
                 if (amiibo.jp != null) ...[
                   RegionDetail(
@@ -290,7 +290,7 @@ class _AmiiboInfo extends ConsumerWidget {
                     translate.au,
                     style: primaryTextTheme.bodyMedium,
                   ),
-                  const Gap(8.0),
+                  gap8,
                 ],
               ],
             );
