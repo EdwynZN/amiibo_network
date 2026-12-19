@@ -8,7 +8,6 @@ import 'package:amiibo_network/app/state/user_preferences/preferences_provider.d
 import 'package:amiibo_network/app/state/search/query_provider.dart';
 import 'package:amiibo_network/app/configuration/local/screenshot_service.dart';
 import 'package:amiibo_network/app/configuration/local/service_provider.dart';
-import 'package:amiibo_network/app/configuration/stat_ui_remote_config_provider.dart';
 import 'package:amiibo_network/app/state/theme/theme_provider.dart';
 import 'package:amiibo_network/shared/domain/model/amiibo_category_enum.dart';
 import 'package:amiibo_network/shared/utils/format_color_on_theme.dart';
@@ -251,7 +250,6 @@ class _FeatureListWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final translate = S.of(context);
-    final ownedCategoriesRemote = ref.watch(remoteOwnedCategoryProvider);
     return SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       sliver: SliverList.list(
@@ -262,16 +260,15 @@ class _FeatureListWidget extends ConsumerWidget {
             constraints: const BoxConstraints(minWidth: 400, maxWidth: 450),
             child: const FeatureDisableMessageCard(),
           ),
-          if (ownedCategoriesRemote)
-            _SwitchListSettings(
-              title: translate.showOwnerCategories,
-              icon: const ImageIcon(AssetImage(NetworkIcons.openBox)),
-              subtitle: translate.showOwnerCategoriesDetails,
-              value: ref.watch(ownTypesCategoryProvider),
-              onChanged: (value) async => await ref
-                  .read(personalProvider.notifier)
-                  .toggleOwnType(value),
-            ),
+          _SwitchListSettings(
+            title: translate.showOwnerCategories,
+            icon: const ImageIcon(AssetImage(NetworkIcons.openBox)),
+            subtitle: translate.showOwnerCategoriesDetails,
+            value: ref.watch(ownTypesCategoryProvider),
+            onChanged: (value) async => await ref
+                .read(personalProvider.notifier)
+                .toggleOwnType(value),
+          ),
           _SwitchListSettings(
             title: translate.use_in_app_browser,
             icon: const Icon(Icons.open_in_new),

@@ -1,13 +1,12 @@
+import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:amiibo_network/shared/domain/model/hidden_types.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
-import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
-import 'package:amiibo_network/app/configuration/stat_ui_remote_config_provider.dart';
 import 'package:amiibo_network/shared/resources/resources.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/widget/feature_disable_message_card.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PreferencesButton extends StatelessWidget {
   const PreferencesButton({Key? key}) : super(key: key);
@@ -74,40 +73,35 @@ class _BottomSheetSort extends StatelessWidget {
                   sliver: Consumer(
                     child: _CategoryTitle(title: translate.features),
                     builder: (context, ref, child) {
-                      final ownedCategoriesRemote = ref.watch(
-                        remoteOwnedCategoryProvider,
-                      );
                       return SliverList(
                         delegate: SliverChildListDelegate([
                           child!,
                           const Gap(8.0),
                           const FeatureDisableMessageCard(),
-                          if (ownedCategoriesRemote) ...[
-                            Consumer(
-                              builder: (context, ref, _) {
-                                return SwitchListTile.adaptive(
-                                  visualDensity: visualList,
-                                  controlAffinity:
-                                      ListTileControlAffinity.trailing,
-                                  title: Text(
-                                    translate.showOwnerCategories,
-                                    style: theme.textTheme.bodyLarge,
-                                  ),
-                                  subtitle: Text(
-                                    translate.showOwnerCategoriesDetails,
-                                  ),
-                                  isThreeLine: true,
-                                  inactiveTrackColor: theme.disabledColor
-                                      .withValues(alpha: 0.12),
-                                  value: ref.watch(ownTypesCategoryProvider),
-                                  onChanged: (value) async => await ref
-                                      .read(personalProvider.notifier)
-                                      .toggleOwnType(value),
-                                );
-                              },
-                            ),
-                            const Gap(8.0),
-                          ],
+                          Consumer(
+                            builder: (context, ref, _) {
+                              return SwitchListTile.adaptive(
+                                visualDensity: visualList,
+                                controlAffinity:
+                                    ListTileControlAffinity.trailing,
+                                title: Text(
+                                  translate.showOwnerCategories,
+                                  style: theme.textTheme.bodyLarge,
+                                ),
+                                subtitle: Text(
+                                  translate.showOwnerCategoriesDetails,
+                                ),
+                                isThreeLine: true,
+                                inactiveTrackColor: theme.disabledColor
+                                    .withValues(alpha: 0.12),
+                                value: ref.watch(ownTypesCategoryProvider),
+                                onChanged: (value) async => await ref
+                                    .read(personalProvider.notifier)
+                                    .toggleOwnType(value),
+                              );
+                            },
+                          ),
+                          const Gap(8.0),
                           Padding(
                             padding: const EdgeInsets.symmetric(
                               vertical: 16.0,
