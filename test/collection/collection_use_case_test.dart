@@ -3,7 +3,7 @@
 
 import 'dart:io';
 
-import 'package:amiibo_network/app/configuration/data_providers.dart';
+import 'package:amiibo_network/app/configuration/local/configuration.dart';
 import 'package:amiibo_network/feature/collection/application/input/update_collection_input.dart';
 import 'package:amiibo_network/feature/collection/infrastructure/configuration/configuration.dart';
 import 'package:amiibo_network/shared/data/drift_sqlite/source/drift_database.dart';

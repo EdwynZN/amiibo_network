@@ -1,8 +1,13 @@
 import 'package:amiibo_network/shared/data/drift_sqlite/source/drift_database.dart';
 import 'package:amiibo_network/shared/service/update_service.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-part 'data_providers.g.dart';
+part 'configuration.g.dart';
+
+@riverpod
+SharedPreferences preferences(Ref ref) =>
+    throw UnsupportedError('No sharedPreferences');
 
 @Riverpod(keepAlive: true)
 AppDatabase database(Ref ref) {
@@ -13,4 +18,4 @@ AppDatabase database(Ref ref) {
 
 @riverpod
 UpdateService updateService(Ref ref) =>
-    UpdateService(database: ref.watch(databaseProvider));
+    .new(database: ref.watch(databaseProvider));

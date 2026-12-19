@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:amiibo_network/app/configuration/data_providers.dart';
+import 'package:amiibo_network/app/configuration/local/configuration.dart';
 import 'package:amiibo_network/app/state/theme/theme_provider.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/resources/resources.dart';

@@ -13,7 +13,6 @@ Analytics analytics(Ref ref) {
   return Analytics();
 }
 
-
 class Analytics {
   const Analytics._debug();
 

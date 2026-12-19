@@ -1,7 +1,7 @@
 import 'package:amiibo_network/shared/domain/model/search_result.dart';
-import 'package:amiibo_network/app/configuration/query_provider.dart';
-import 'package:amiibo_network/app/configuration/service_provider.dart';
-import 'package:amiibo_network/app/state/preferences_provider.dart';
+import 'package:amiibo_network/app/state/search/query_provider.dart';
+import 'package:amiibo_network/app/configuration/local/service_provider.dart';
+import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:amiibo_network/app/state/theme/theme_provider.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/service/notification_service.dart';

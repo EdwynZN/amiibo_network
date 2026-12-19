@@ -1,6 +1,6 @@
-import 'package:amiibo_network/app/configuration/analytics_provider.dart';
+import 'package:amiibo_network/app/configuration/logger/analytics_provider.dart';
 import 'package:amiibo_network/shared/domain/model/search_result.dart';
-import 'package:amiibo_network/app/configuration/query_provider.dart';
+import 'package:amiibo_network/app/state/search/query_provider.dart';
 import 'package:amiibo_network/app/state/collection/amiibo_user_collection_notifier.dart';
 import 'package:amiibo_network/page/home/controller/select_provider.dart';
 import 'package:amiibo_network/page/home/controller/stats_amiibo_provider.dart';

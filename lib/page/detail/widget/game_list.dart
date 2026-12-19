@@ -2,7 +2,7 @@
 
 import 'dart:math' as math;
 
-import 'package:amiibo_network/app/configuration/amiibo_info_configuration/configuration.dart';
+import 'package:amiibo_network/app/state/amiibo/amiibo_information.dart';
 import 'package:amiibo_network/entity/game/infrastructure/game_provider.dart';
 import 'package:amiibo_network/entity/game/model/game.dart';
 import 'package:amiibo_network/page/detail/widget/empty_game.dart';

@@ -1,4 +1,4 @@
-import 'package:amiibo_network/app/configuration/data_providers.dart';
+import 'package:amiibo_network/app/configuration/local/configuration.dart';
 import 'package:amiibo_network/shared/domain/model/hidden_types.dart';
 import 'package:amiibo_network/shared/domain/model/search_result.dart';
 import 'package:amiibo_network/shared/domain/model/sort_enum.dart';

@@ -1,6 +1,6 @@
 import 'package:amiibo_network/shared/domain/model/hidden_types.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
-import 'package:amiibo_network/app/state/preferences_provider.dart';
+import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:amiibo_network/app/configuration/stat_ui_remote_config_provider.dart';
 import 'package:amiibo_network/shared/resources/resources.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';

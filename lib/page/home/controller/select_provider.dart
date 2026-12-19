@@ -1,4 +1,4 @@
-import 'package:amiibo_network/app/configuration/query_provider.dart';
+import 'package:amiibo_network/app/state/search/query_provider.dart';
 import 'package:amiibo_network/entity/amiibo_info/model/amiibo_user_collection_attributes.dart';
 import 'package:amiibo_network/feature/collection/application/input/update_collection_input.dart';
 import 'package:amiibo_network/feature/collection/application/use_case/update_collection_use_case.dart';

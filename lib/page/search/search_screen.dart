@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:amiibo_network/shared/domain/model/search_result.dart';
-import 'package:amiibo_network/app/configuration/query_provider.dart';
-import 'package:amiibo_network/app/configuration/search_provider.dart';
+import 'package:amiibo_network/app/state/search/query_provider.dart';
+import 'package:amiibo_network/app/state/search/search_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:amiibo_network/shared/widget/floating_bar.dart';

@@ -1,9 +1,9 @@
 import 'dart:ui';
 
 import 'package:amiibo_network/shared/domain/model/hidden_types.dart';
-import 'package:amiibo_network/app/configuration/query_provider.dart';
+import 'package:amiibo_network/app/state/search/query_provider.dart';
 import 'package:amiibo_network/entity/preferences/model/preferences.dart';
-import 'package:amiibo_network/app/configuration/preferences_provider.dart';
+import 'package:amiibo_network/app/configuration/local/configuration.dart';
 import 'package:amiibo_network/app/configuration/stat_ui_remote_config_provider.dart';
 import 'package:amiibo_network/shared/utils/preferences_constants.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -60,9 +60,7 @@ class UserPreferencesNotifier extends _$UserPreferencesNotifier {
       _ => null,
     };
     final inAppBrowser = sharedProvider.getBool(sharedInAppBrowser) ?? false;
-    final amazonCountryCode = sharedProvider.getString(
-      sharedAmazonCountryCode,
-    );
+    final amazonCountryCode = sharedProvider.getString(sharedAmazonCountryCode);
 
     return Preferences(
       usePercentage: percent,

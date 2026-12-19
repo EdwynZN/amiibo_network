@@ -1,4 +1,4 @@
-import 'package:amiibo_network/app/configuration/data_providers.dart';
+import 'package:amiibo_network/app/configuration/local/configuration.dart';
 import 'package:amiibo_network/feature/collection/application/use_case/update_collection_use_case.dart';
 import 'package:amiibo_network/feature/collection/infrastructure/repository/bundle_db_repository.dart';
 import 'package:amiibo_network/feature/collection/infrastructure/repository/collector_db_repository.dart';

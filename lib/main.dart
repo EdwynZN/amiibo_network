@@ -2,10 +2,9 @@ import 'dart:async';
 
 //import 'package:flutter/gestures.dart';
 import 'package:amiibo_network/app/amiibo_app.dart';
-import 'package:amiibo_network/app/configuration/data_providers.dart';
-import 'package:amiibo_network/app/configuration/preferences_provider.dart';
-import 'package:amiibo_network/app/configuration/provider_observer.dart';
-import 'package:amiibo_network/app/configuration/router_provider.dart';
+import 'package:amiibo_network/app/configuration/local/configuration.dart';
+import 'package:amiibo_network/app/configuration/logger/provider_observer.dart';
+import 'package:amiibo_network/app/router/router_provider.dart';
 import 'package:amiibo_network/app/state/theme/theme_provider.dart';
 import 'package:amiibo_network/entity/game/infrastructure/game_provider.dart';
 import 'package:amiibo_network/firebase_options.dart';

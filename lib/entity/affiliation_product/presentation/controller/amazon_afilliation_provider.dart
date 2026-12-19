@@ -1,8 +1,8 @@
+import 'package:amiibo_network/app/state/amiibo/amiibo_information.dart';
 import 'package:amiibo_network/entity/affiliation_product/data/affiliation_repository_local.dart';
 import 'package:amiibo_network/entity/affiliation_product/domain/failure/affiliation_failure.dart';
 import 'package:amiibo_network/entity/affiliation_product/domain/model/affiliation_link_read_model.dart';
-import 'package:amiibo_network/app/configuration/amiibo_info_configuration/configuration.dart';
-import 'package:amiibo_network/app/state/preferences_provider.dart';
+import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:collection/collection.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -22,13 +22,16 @@ AffiliationLinkReadModel? selectedAmazonAffiliation(Ref ref) {
   final countryCode = ref.watch(
     personalProvider.select((p) => p.amazonCountryCode),
   );
-  return ref.watch(amazonAffiliationProvider).maybeWhen(
+  return ref
+      .watch(amazonAffiliationProvider)
+      .maybeWhen(
         skipError: true,
         skipLoadingOnRefresh: true,
         skipLoadingOnReload: true,
         data: (data) {
-          final selected =
-              data.firstWhereOrNull((a) => a.countryCode == countryCode);
+          final selected = data.firstWhereOrNull(
+            (a) => a.countryCode == countryCode,
+          );
           if (selected != null) {
             return selected;
           }
@@ -47,13 +50,11 @@ Future<List<AffiliationLinkReadModel>> selectedAmazonAffiliationDetail(
     throw const NoAffiliationTag();
   }
   final String? search = await ref.watch(
-    detailAmiiboProvider(key).selectAsync(
-      (value) {
-        if (value == null) return null;
-        final detail = value.details;
-        return '${detail.name} Amiibo ${detail.type} ${detail.gameSeries}';
-      },
-    ),
+    detailAmiiboProvider(key).selectAsync((value) {
+      if (value == null) return null;
+      final detail = value.details;
+      return '${detail.name} Amiibo ${detail.type} ${detail.gameSeries}';
+    }),
   );
   if (search == null) throw NoAmiiboFound(key);
 

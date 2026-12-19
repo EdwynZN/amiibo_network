@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:amiibo_network/app/state/collection/amiibo_user_collection_notifier.dart';
-import 'package:amiibo_network/app/state/lock_provider.dart';
-import 'package:amiibo_network/app/state/preferences_provider.dart';
+import 'package:amiibo_network/app/state/user_preferences/lock_provider.dart';
+import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:amiibo_network/entity/amiibo_info/model/amiibo_info.dart';
 import 'package:amiibo_network/page/home/widget/empty_home_widget.dart';
 import 'package:amiibo_network/page/home/widget/home_tile_widget.dart';
