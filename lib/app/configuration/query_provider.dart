@@ -1,7 +1,7 @@
 import 'package:amiibo_network/app/configuration/amiibo_serie_configuration/configuration.dart';
-import 'package:amiibo_network/app/configuration/model/amiibo_category_enum.dart';
-import 'package:amiibo_network/app/configuration/model/search_result.dart';
-import 'package:amiibo_network/app/configuration/model/sort_enum.dart';
+import 'package:amiibo_network/shared/domain/model/amiibo_category_enum.dart';
+import 'package:amiibo_network/shared/domain/model/search_result.dart';
+import 'package:amiibo_network/shared/domain/model/sort_enum.dart';
 import 'package:amiibo_network/app/configuration/preferences_provider.dart';
 import 'package:amiibo_network/app/state/preferences_provider.dart';
 import 'package:amiibo_network/shared/utils/preferences_constants.dart';

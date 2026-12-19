@@ -1,5 +1,5 @@
 import 'package:amiibo_network/app/configuration/data_providers.dart';
-import 'package:amiibo_network/app/configuration/model/amiibo_category_enum.dart';
+import 'package:amiibo_network/shared/domain/model/amiibo_category_enum.dart';
 import 'package:amiibo_network/shared/data/drift_sqlite/source/amiibo_dao.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
