@@ -1,3 +1,4 @@
+import 'package:amiibo_network/app/configuration/properties/configuration.dart';
 import 'package:amiibo_network/app/state/amiibo/amiibo_information.dart';
 import 'package:amiibo_network/entity/affiliation_product/data/affiliation_repository_local.dart';
 import 'package:amiibo_network/entity/affiliation_product/domain/failure/affiliation_failure.dart';
@@ -8,8 +9,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'amazon_afilliation_provider.g.dart';
-
-const _kAmazonTag = String.fromEnvironment('amazon_tag');
 
 @Riverpod(keepAlive: true)
 Future<List<AffiliationLinkReadModel>> amazonAffiliation(Ref ref) {
@@ -46,9 +45,8 @@ Future<List<AffiliationLinkReadModel>> selectedAmazonAffiliationDetail(
   Ref ref, {
   required int key,
 }) async {
-  if (_kAmazonTag.isEmpty) {
-    throw const NoAffiliationTag();
-  }
+  final tag = ref.watch(appConfigPropertiesProvider.select((s) => s.amazonTag));
+  if (tag.isEmpty) throw const NoAffiliationTag();
   final String? search = await ref.watch(
     detailAmiiboProvider(key).selectAsync((value) {
       if (value == null) return null;
@@ -61,7 +59,7 @@ Future<List<AffiliationLinkReadModel>> selectedAmazonAffiliationDetail(
   AffiliationLinkReadModel replaceUri(AffiliationLinkReadModel affiliation) {
     final uri = affiliation.link.replace(
       path: '/s',
-      queryParameters: {'k': search, 'tag': _kAmazonTag},
+      queryParameters: {'k': search, 'tag': tag},
     );
     return affiliation.copyWith(link: uri);
   }

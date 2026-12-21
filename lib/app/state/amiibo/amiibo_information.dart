@@ -18,7 +18,7 @@ Stream<List<AmiiboInfo>> amiibos(Ref ref, {required Filter filter}) {
 int keyAmiibo(Ref ref) => throw UnimplementedError();
 
 @riverpod
-Stream<AmiiboDetailInfo?> detailAmiibo(Ref ref, int key) async* {
+Stream<AmiiboDetailInfo?> detailAmiibo(Ref ref, int key) {
   final service = ref.watch(amiiboCollectionQueryServiceProvider);
-  yield* service.fetchStreamDetail(amiiboId: key);
+  return service.fetchStreamDetail(amiiboId: key);
 }
