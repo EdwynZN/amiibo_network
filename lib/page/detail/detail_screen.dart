@@ -1,9 +1,8 @@
 import 'package:amiibo_network/app/state/amiibo/amiibo_information.dart';
-import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:amiibo_network/entity/affiliation_product/presentation/widget/amazon_affiliation_button.dart';
 import 'package:amiibo_network/page/detail/widget/amiibo_info_card.dart';
 import 'package:amiibo_network/page/detail/widget/game_list.dart';
-import 'package:amiibo_network/page/detail/widget/user_preferences_card.dart';
+import 'package:amiibo_network/page/detail/widget/user_collection_amiibo_card.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/utils/tablet_utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -15,7 +14,6 @@ class DetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final id = ref.watch(keyAmiiboProvider);
-    final showOwnerCategories = ref.watch(ownTypesCategoryProvider);
     final isTablet = isHorizontalTablet(MediaQuery.sizeOf(context));
     final Widget body;
     if (isTablet) {
@@ -35,10 +33,12 @@ class DetailScreen extends ConsumerWidget {
                 top: false,
                 child: SingleChildScrollView(
                   child: Column(
-                      children: showOwnerCategories
-                          ? const [AmiiboInfoCard(), gap12, UserPreferenceCard()]
-                          : const [AmiiboInfoCard()],
-                    ),
+                    children: const [
+                      AmiiboInfoCard(),
+                      gap12,
+                      UserColectionAmiiboCard(),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -48,20 +48,10 @@ class DetailScreen extends ConsumerWidget {
       );
     } else {
       body = CustomScrollView(
-        slivers: [
-          const SliverToBoxAdapter(child: AmiiboInfoCard()),
-          if (showOwnerCategories)
-            const SliverPadding(
-              padding: verticalPadding12,
-              sliver: PreferencesSliver(),
-            ),
-          SliverSafeArea(
-            top: false,
-            sliver: const SliverPadding(
-              padding: const .only(top: 8),
-              sliver: GameListWidget(),
-            ),
-          ),
+        slivers: const [
+          SliverToBoxAdapter(child: AmiiboInfoCard()),
+          SliverToBoxAdapter(child: UserColectionAmiiboCard()),
+          SliverSafeArea(top: false, sliver: GameListWidget()),
         ],
       );
     }
