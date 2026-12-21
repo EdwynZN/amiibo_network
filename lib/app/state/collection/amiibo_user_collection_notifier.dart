@@ -25,9 +25,9 @@ Stat? collectionStats(Ref ref) {
 @riverpod
 class AmiiboUserCollectionNotifier extends _$AmiiboUserCollectionNotifier {
   @override
-  Future<List<AmiiboInfo>> build() {
+  Stream<List<AmiiboInfo>> build() {
     final filter = ref.watch(filterProvider);
     final service = ref.watch(amiiboCollectionQueryServiceProvider);
-    return service.fetchCollection(filter: filter);
+    return service.fetchStreamCollection(filter: filter);
   }
 }
