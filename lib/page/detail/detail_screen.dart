@@ -31,10 +31,15 @@ class DetailScreen extends ConsumerWidget {
               elevation: 2.0,
               color: cardColor,
               surfaceTintColor: theme.colorScheme.primary,
-              child: Column(
-                children: showOwnerCategories
-                    ? const [AmiiboInfoCard(), gap12, UserPreferenceCard()]
-                    : const [AmiiboInfoCard()],
+              child: SafeArea(
+                top: false,
+                child: SingleChildScrollView(
+                  child: Column(
+                      children: showOwnerCategories
+                          ? const [AmiiboInfoCard(), gap12, UserPreferenceCard()]
+                          : const [AmiiboInfoCard()],
+                    ),
+                ),
               ),
             ),
           ),

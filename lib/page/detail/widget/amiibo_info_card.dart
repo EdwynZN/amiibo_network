@@ -32,7 +32,7 @@ class const AmiiboInfoCard({super.key}) extends ConsumerWidget {
       }),
     );
 
-    final Widget asset = SizedBox(
+    final asset = SizedBox(
       width: double.infinity,
       child: Hero(
         transitionOnUserGestures: true,
@@ -42,7 +42,7 @@ class const AmiiboInfoCard({super.key}) extends ConsumerWidget {
     );
 
     final letf = ConstrainedBox(
-      constraints: const .tightForFinite(width: 120.0, height: 200.0),
+      constraints: const .tightForFinite(width: 120, height: 180),
       child: Column(
         crossAxisAlignment: .center,
         mainAxisAlignment: .center,
@@ -96,13 +96,43 @@ class const AmiiboInfoCard({super.key}) extends ConsumerWidget {
       ),
     );
 
+    final right = Consumer(
+      builder: (context, ref, child) {
+        final id = ref.watch(keyAmiiboProvider);
+        final theme = Theme.of(context);
+        final cardColor = theme.colorScheme.surface;
+
+        final Widget info = ref
+            .watch(detailAmiiboProvider(id))
+            .maybeWhen(
+              data: (generalAmiibo) {
+                if (generalAmiibo == null) return const SizedBox();
+                final amiibo = generalAmiibo.details;
+                return _Details(amiibo);
+              },
+              orElse: () => const SizedBox(height: 48),
+            );
+        return Card(
+          margin: .zero,
+          color: cardColor,
+          clipBehavior: .antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: .all(.circular(16)),
+            side: .new(color: theme.primaryColor),
+          ),
+          elevation: 6.0,
+          child: Padding(padding: allPadding16, child: info),
+        );
+      },
+    );
+
     return Card(
       margin: .zero,
       borderOnForeground: true,
       color: cardColor,
       elevation: 2.0,
       shape: const RoundedRectangleBorder(
-        borderRadius: .vertical(bottom: .circular(24.0)),
+        borderRadius: .vertical(bottom: .circular(24)),
       ),
       child: Padding(
         padding: const .all(12.0),
@@ -113,44 +143,11 @@ class const AmiiboInfoCard({super.key}) extends ConsumerWidget {
             children: [
               letf,
               gap16,
-              const Expanded(child: _AmiiboInfo()),
+              Expanded(child: right),
             ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class _AmiiboInfo extends ConsumerWidget {
-  const _AmiiboInfo({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final id = ref.watch(keyAmiiboProvider);
-    final theme = Theme.of(context);
-    final cardColor = theme.colorScheme.surface;
-
-    final Widget info = ref
-        .watch(detailAmiiboProvider(id))
-        .maybeWhen(
-          data: (generalAmiibo) {
-            if (generalAmiibo == null) return const SizedBox();
-            final amiibo = generalAmiibo.details;
-            return _Details(amiibo);
-          },
-          orElse: () => const SizedBox(height: 48),
-        );
-    return Card(
-      margin: .zero,
-      color: cardColor,
-      clipBehavior: .antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: .all(.circular(16)),
-        side: .new(color: theme.primaryColor),
-      ),
-      elevation: 6.0,
-      child: Padding(padding: allPadding16, child: info),
     );
   }
 }

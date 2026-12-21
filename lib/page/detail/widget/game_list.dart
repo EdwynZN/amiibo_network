@@ -54,12 +54,7 @@ class GameListWidget extends ConsumerWidget {
           },
           loading: () =>
               const SliverToBoxAdapter(child: LinearProgressIndicator()),
-          error: (e, _) {
-            return SliverPadding(
-              padding: const .symmetric(horizontal: 24.0, vertical: 8.0),
-              sliver: SliverToBoxAdapter(child: ErrorGameWidget(e)),
-            );
-          },
+          error: (e, _) => SliverToBoxAdapter(child: ErrorGameWidget(e)),
         );
   }
 }
