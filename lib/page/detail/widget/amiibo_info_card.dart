@@ -118,9 +118,9 @@ class const AmiiboInfoCard({super.key}) extends ConsumerWidget {
           clipBehavior: .antiAlias,
           shape: RoundedRectangleBorder(
             borderRadius: .all(.circular(16)),
-            side: .new(color: theme.primaryColor),
+            side: .new(color: theme.colorScheme.primaryContainer),
           ),
-          elevation: 6.0,
+          elevation: 0,
           child: Padding(padding: allPadding16, child: info),
         );
       },

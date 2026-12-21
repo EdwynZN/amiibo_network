@@ -34,15 +34,13 @@ Dio _dio(Ref ref) {
 }
 
 @riverpod
-Future<(String? nfc, String character)?> _character(Ref ref, int key) async {
-  final cb = ref.watch(detailAmiiboProvider(key)).requireValue;
-  if (cb == null) return null;
-  return (cb.details.nfcId, cb.details.character);
-}
-
-@riverpod
 Future<NintendoPlatform> game(Ref ref, int key) async {
-  final amiibo = ref.watch(_characterProvider(key)).requireValue;
+  final amiibo = await ref.watch(
+    detailAmiiboProvider(key).selectAsync((cb) {
+      if (cb == null) return null;
+      return (cb.details.nfcId, cb.details.character);
+    }),
+  );
   if (amiibo == null) return const NintendoPlatform();
   final dio = ref.watch(_dioProvider);
   final token = CancelToken();

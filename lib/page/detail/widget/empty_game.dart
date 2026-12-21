@@ -15,7 +15,7 @@ class const EmptyGames({super.key}) extends StatelessWidget {
         theme.brightness == .dark ? Colors.black87 : Colors.white,
         4,
       ),
-      elevation: 2.0,
+      elevation: 1,
       shape: RoundedRectangleBorder(
         borderRadius: .all(.circular(16)),
         side: .new(color: theme.primaryColor),
