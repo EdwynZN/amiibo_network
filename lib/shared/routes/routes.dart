@@ -1,9 +1,9 @@
-import 'package:amiibo_network/app/configuration/amiibo_info_configuration/configuration.dart';
+import 'package:amiibo_network/app/state/amiibo/amiibo_information.dart';
 import 'package:amiibo_network/page/detail/detail_screen.dart';
 import 'package:amiibo_network/page/detail/provider/asset_id_provider.dart';
 import 'package:amiibo_network/page/home/home_screen.dart';
 import 'package:amiibo_network/page/settings/settings_screen.dart';
-import 'package:amiibo_network/page/splash_screen.dart';
+import 'package:amiibo_network/page/splash/splash_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -25,18 +25,7 @@ GoRouter createRouter({
       GoRoute(
         name: 'splash',
         path: '/splash',
-        pageBuilder: (context, state) {
-          return MaterialPage<void>(
-            key: state.pageKey,
-            name: state.name ?? state.path,
-            arguments: <String, String>{
-              ...state.pathParameters,
-              ...state.uri.queryParameters,
-            },
-            restorationId: state.pageKey.value,
-            child: const SplashScreen(),
-          );
-        },
+        builder: (_, _) => const SplashScreen(),
       ),
       GoRoute(
         name: 'home',
@@ -53,45 +42,23 @@ GoRouter createRouter({
       GoRoute(
         name: 'amiibo_details',
         path: '/amiibo/:id',
-
-        /// FIx until migration to material_ui
-        pageBuilder: (context, state) {
+        builder: (context, state) {
           String? asset;
           if (state.extra case String value) asset = value;
           final keyAmiibo = int.parse(state.pathParameters['id']!);
-          return MaterialPage<void>(
-            key: state.pageKey,
-            name: state.name ?? state.path,
-            arguments: <String, String>{
-              ...state.pathParameters,
-              ...state.uri.queryParameters,
-            },
-            restorationId: state.pageKey.value,
-            child: ProviderScope(
-              overrides: [
-                keyAmiiboProvider.overrideWithValue(keyAmiibo),
-                assetAmiiboProvider.overrideWithValue(asset),
-              ],
-              child: const DetailScreen(),
-            ),
+          return ProviderScope(
+            overrides: [
+              keyAmiiboProvider.overrideWithValue(keyAmiibo),
+              assetAmiiboProvider.overrideWithValue(asset),
+            ],
+            child: const DetailScreen(),
           );
         },
       ),
       GoRoute(
         name: 'settings',
         path: '/settings',
-        pageBuilder: (context, state) {
-          return MaterialPage<void>(
-            key: state.pageKey,
-            name: state.name ?? state.path,
-            arguments: <String, String>{
-              ...state.pathParameters,
-              ...state.uri.queryParameters,
-            },
-            restorationId: state.pageKey.value,
-            child: const SettingsPage(),
-          );
-        },
+        builder: (_, _) => const SettingsPage(),
       ),
     ],
   );

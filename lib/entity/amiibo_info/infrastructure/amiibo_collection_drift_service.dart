@@ -1,4 +1,4 @@
-import 'package:amiibo_network/app/configuration/model/search_result.dart';
+import 'package:amiibo_network/shared/domain/model/search_result.dart';
 import 'package:amiibo_network/entity/amiibo_info/infrastructure/amiibo_info_mapper.dart';
 import 'package:amiibo_network/entity/amiibo_info/model/amiibo_detail_info.dart';
 import 'package:amiibo_network/entity/amiibo_info/model/amiibo_info.dart';

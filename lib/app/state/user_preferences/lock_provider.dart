@@ -1,4 +1,4 @@
-import 'package:amiibo_network/app/configuration/preferences_provider.dart';
+import 'package:amiibo_network/app/configuration/local/configuration.dart';
 import 'package:amiibo_network/shared/utils/preferences_constants.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';

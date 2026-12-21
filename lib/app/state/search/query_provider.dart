@@ -1,9 +1,9 @@
-import 'package:amiibo_network/app/configuration/amiibo_serie_configuration/configuration.dart';
-import 'package:amiibo_network/app/configuration/model/amiibo_category_enum.dart';
-import 'package:amiibo_network/app/configuration/model/search_result.dart';
-import 'package:amiibo_network/app/configuration/model/sort_enum.dart';
-import 'package:amiibo_network/app/configuration/preferences_provider.dart';
-import 'package:amiibo_network/app/state/preferences_provider.dart';
+import 'package:amiibo_network/app/configuration/local/configuration.dart';
+import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
+import 'package:amiibo_network/entity/amiibo_series/infrastructure/configuration.dart';
+import 'package:amiibo_network/shared/domain/model/amiibo_category_enum.dart';
+import 'package:amiibo_network/shared/domain/model/search_result.dart';
+import 'package:amiibo_network/shared/domain/model/sort_enum.dart';
 import 'package:amiibo_network/shared/utils/preferences_constants.dart';
 import 'package:collection/collection.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';

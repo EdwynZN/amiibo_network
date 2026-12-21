@@ -14,6 +14,7 @@ const horizontalPadding48 = EdgeInsets.symmetric(horizontal: 48);
 const verticalPadding2 = EdgeInsets.symmetric(vertical: 2);
 const verticalPadding4 = EdgeInsets.symmetric(vertical: 4);
 const verticalPadding8 = EdgeInsets.symmetric(vertical: 8);
+const verticalPadding12 = EdgeInsets.symmetric(vertical: 12);
 const verticalPadding16 = EdgeInsets.symmetric(vertical: 16);
 
 const bottomPadding4 = EdgeInsets.only(bottom: 4);
@@ -38,6 +39,7 @@ const allPadding24 = EdgeInsets.all(24);
 
 // Gap
 
+const gap2 = Gap(2);
 const gap4 = Gap(4);
 const gap8 = Gap(8);
 const gap12 = Gap(12);
@@ -54,3 +56,4 @@ const sliverGap20 = SliverGap(20);
 const sliverGap24 = SliverGap(24);
 const sliverGap32 = SliverGap(32);
 const sliverGap48 = SliverGap(48);
+const sliverGap72 = SliverGap(72);

@@ -1,5 +1,5 @@
-import 'package:amiibo_network/app/configuration/router_provider.dart';
-import 'package:amiibo_network/app/state/preferences_provider.dart';
+import 'package:amiibo_network/app/router/router_provider.dart';
+import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:amiibo_network/app/state/theme/theme_provider.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/utils/skeletonizer_data_transformer.dart';

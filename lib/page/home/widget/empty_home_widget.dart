@@ -1,11 +1,11 @@
-import 'package:amiibo_network/app/configuration/model/amiibo_category_enum.dart';
-import 'package:amiibo_network/app/configuration/query_provider.dart';
+import 'package:amiibo_network/app/state/search/query_provider.dart';
+import 'package:amiibo_network/shared/domain/model/amiibo_category_enum.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/resources/resources.dart';
 import 'package:amiibo_network/shared/utils/empty_page_random.dart';
+import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/template/selected_chip.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,7 +40,7 @@ class const EmptyHome({super.key}) extends HookConsumerWidget {
             }),
             size: 196,
           ),
-          const Gap(12),
+          gap12,
           Text(
             translate.emptyMessageType(messageType),
             style: const TextStyle(
@@ -51,7 +51,7 @@ class const EmptyHome({super.key}) extends HookConsumerWidget {
             textAlign: .center,
           ),
           if (isCustom) ...[
-            const Gap(24.0),
+            gap24,
             ElevatedButton.icon(
               style: theme.textButtonTheme.style?.copyWith(
                 textStyle: WidgetStateProperty.all(

@@ -1,10 +1,9 @@
 import 'dart:ui';
 
-import 'package:amiibo_network/app/configuration/model/hidden_types.dart';
-import 'package:amiibo_network/app/configuration/query_provider.dart';
+import 'package:amiibo_network/shared/domain/model/hidden_types.dart';
+import 'package:amiibo_network/app/state/search/query_provider.dart';
 import 'package:amiibo_network/entity/preferences/model/preferences.dart';
-import 'package:amiibo_network/app/configuration/preferences_provider.dart';
-import 'package:amiibo_network/app/configuration/stat_ui_remote_config_provider.dart';
+import 'package:amiibo_network/app/configuration/local/configuration.dart';
 import 'package:amiibo_network/shared/utils/preferences_constants.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -17,9 +16,7 @@ HiddenType? hiddenCategory(Ref ref) => ref.watch(personalProvider).ignored;
 
 @Riverpod(keepAlive: true)
 bool ownTypesCategory(Ref ref) {
-  final ownedCategories = ref.watch(remoteOwnedCategoryProvider);
-  return ownedCategories &&
-      ref.watch(personalProvider.select((value) => value.ownTypes));
+  return ref.watch(personalProvider.select((value) => value.ownTypes));
 }
 
 @Riverpod(keepAlive: true)
@@ -60,9 +57,7 @@ class UserPreferencesNotifier extends _$UserPreferencesNotifier {
       _ => null,
     };
     final inAppBrowser = sharedProvider.getBool(sharedInAppBrowser) ?? false;
-    final amazonCountryCode = sharedProvider.getString(
-      sharedAmazonCountryCode,
-    );
+    final amazonCountryCode = sharedProvider.getString(sharedAmazonCountryCode);
 
     return Preferences(
       usePercentage: percent,

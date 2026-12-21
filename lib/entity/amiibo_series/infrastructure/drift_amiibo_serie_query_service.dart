@@ -1,5 +1,5 @@
-import 'package:amiibo_network/app/configuration/model/amiibo_category_enum.dart';
-import 'package:amiibo_network/app/configuration/model/search_result.dart';
+import 'package:amiibo_network/shared/domain/model/amiibo_category_enum.dart';
+import 'package:amiibo_network/shared/domain/model/search_result.dart';
 import 'package:amiibo_network/entity/amiibo_series/service/amiibo_serie_query_service.dart';
 import 'package:amiibo_network/shared/data/drift_sqlite/source/amiibo_dao.dart';
 

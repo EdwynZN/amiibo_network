@@ -1,8 +1,8 @@
 import 'package:amiibo_network/app/state/theme/theme_provider.dart';
+import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/utils/tablet_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class ThemeButton extends ConsumerWidget {
@@ -133,14 +133,14 @@ class _DialogTheme extends ConsumerWidget {
                     icon: Icon(Icons.close, color: theme.colorScheme.onSurface),
                     onPressed: () => Navigator.maybePop(context),
                   ),
-                  const Gap(8.0),
+                  gap8,
                   Text(
                     translate.appearance,
                     style: theme.textTheme.headlineMedium,
                   ),
                 ],
               ),
-              const Gap(16.0),
+              gap16,
               Flexible(
                 child: SingleChildScrollView(
                   child: ListBody(

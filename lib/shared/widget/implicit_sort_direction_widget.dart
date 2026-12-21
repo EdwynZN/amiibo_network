@@ -1,4 +1,4 @@
-import 'package:amiibo_network/app/configuration/model/sort_enum.dart';
+import 'package:amiibo_network/shared/domain/model/sort_enum.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ImplicitDirectionIconButton extends ImplicitlyAnimatedWidget {

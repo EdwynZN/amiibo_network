@@ -1,7 +1,7 @@
-import 'package:amiibo_network/app/configuration/query_provider.dart';
-import 'package:amiibo_network/app/configuration/amiibo_info_configuration/configuration.dart';
-import 'package:amiibo_network/entity/amiibo_info/model/amiibo_user_collection_attributes.dart';
+import 'package:amiibo_network/app/state/search/query_provider.dart';
+import 'package:amiibo_network/entity/amiibo_info/infrastructure/configuration.dart';
 import 'package:amiibo_network/entity/amiibo_info/model/amiibo_info.dart';
+import 'package:amiibo_network/entity/amiibo_info/model/amiibo_user_collection_attributes.dart';
 import 'package:amiibo_network/entity/amiibo_info/model/stat.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -25,8 +25,9 @@ Stat? collectionStats(Ref ref) {
 @riverpod
 class AmiiboUserCollectionNotifier extends _$AmiiboUserCollectionNotifier {
   @override
-  Future<List<AmiiboInfo>> build() {
+  Stream<List<AmiiboInfo>> build() {
     final filter = ref.watch(filterProvider);
-    return ref.watch(amiibosProvider(filter: filter).future);
+    final service = ref.watch(amiiboCollectionQueryServiceProvider);
+    return service.fetchStreamCollection(filter: filter);
   }
 }

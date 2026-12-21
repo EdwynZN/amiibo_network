@@ -1,22 +1,21 @@
-import 'package:amiibo_network/app/configuration/model/hidden_types.dart';
+import 'package:amiibo_network/app/state/search/query_provider.dart';
 import 'package:amiibo_network/app/state/theme/service/theme_mode_scheme_repository.dart';
-import 'package:amiibo_network/shared/resources/resources.dart';
-import 'package:amiibo_network/app/state/preferences_provider.dart';
-import 'package:amiibo_network/app/configuration/query_provider.dart';
 import 'package:amiibo_network/app/state/theme/theme_provider.dart';
-import 'package:amiibo_network/shared/utils/format_color_on_theme.dart';
-import 'package:amiibo_network/shared/utils/theme_extensions.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:amiibo_network/template/theme_widget.dart';
-import 'package:amiibo_network/app/configuration/model/amiibo_category_enum.dart';
+import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
+import 'package:amiibo_network/shared/domain/model/amiibo_category_enum.dart';
+import 'package:amiibo_network/shared/domain/model/search_result.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
+import 'package:amiibo_network/shared/resources/resources.dart';
+import 'package:amiibo_network/shared/utils/format_color_on_theme.dart';
+import 'package:amiibo_network/shared/utils/gap_helper.dart';
+import 'package:amiibo_network/shared/utils/routes_constants.dart';
+import 'package:amiibo_network/shared/utils/theme_extensions.dart';
+import 'package:amiibo_network/template/selected_chip.dart';
+import 'package:amiibo_network/template/theme_widget.dart';
 import 'package:flutter/services.dart';
-import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:amiibo_network/template/selected_chip.dart';
-import 'package:amiibo_network/shared/utils/routes_constants.dart';
-import 'package:amiibo_network/app/configuration/model/search_result.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CollectionDrawer extends ConsumerStatefulWidget {
   final VoidCallback? restart;
@@ -46,7 +45,7 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
   void figureExpand(bool x) => _figureExpand = x;
   void cardExpand(bool x) => _cardExpand = x;
 
-  _onTapTile(AmiiboCategory category, [String? tile]) {
+  void _onTapTile(AmiiboCategory category, [String? tile]) {
     final query = ref.read(queryProvider);
     final attributes = CategoryAttributes(
       category: category,
@@ -66,100 +65,45 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
     final Widget child = ListTileTheme.merge(
       iconColor: theme.iconTheme.color,
       textColor: theme.textTheme.bodyMedium!.color,
-      style: ListTileStyle.drawer,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(8.0)),
-      ),
+      style: .drawer,
+      shape: const RoundedRectangleBorder(borderRadius: .all(.circular(8.0))),
       dense: true,
       child: Drawer(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: <Widget>[
+          mainAxisAlignment: .end,
+          children: [
             Theme(
               data: theme.copyWith(dividerColor: Colors.transparent),
               child: Expanded(
                 child: CustomScrollView(
                   slivers: <Widget>[
                     const SliverPadding(
-                      padding: EdgeInsets.only(bottom: 4.0),
+                      padding: .only(bottom: 4),
                       sliver: SliverToBoxAdapter(child: _HeaderDrawer()),
                     ),
                     Consumer(
                       builder: (context, ref, child) {
-                        final query = ref.watch(queryProvider);
-                        final categoryAttributes = query.categoryAttributes;
-                        final String? _selectedFigure =
-                            categoryAttributes.figures.isEmpty
-                            ? null
-                            : categoryAttributes.figures.first;
-                        final String? _selectedCard =
-                            categoryAttributes.cards.isEmpty
-                            ? null
-                            : categoryAttributes.cards.first;
-                        final AmiiboCategory _category =
-                            categoryAttributes.category;
+                        final _category = ref.watch(
+                          queryProvider.select(
+                            (q) => q.categoryAttributes.category,
+                          ),
+                        );
                         final isAll = _category == .All;
                         final isOwned = _category == .Owned;
                         final isWishlist = _category == .Wishlist;
-                        final isCustom = _category == .AmiiboSeries;
                         final hidden = ref.watch(hiddenCategoryProvider);
                         final isFiguresShown =
-                            hidden == null || hidden != HiddenType.Figures;
-                        final isCardsShown =
-                            hidden == null || hidden != HiddenType.Cards;
+                            hidden == null || hidden != .Figures;
+                        final isCardsShown = hidden == null || hidden != .Cards;
                         return SliverPadding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          padding: horizontalPadding8,
                           sliver: SliverList(
                             delegate: SliverChildListDelegate([
-                              ListTile(
+                              _CustomTile(
                                 onTap: () => _onTapTile(.AmiiboSeries),
-                                leading: const Icon(
-                                  Icons.dashboard_customize_rounded,
-                                ),
-                                title: Text(
-                                  translate.category(
-                                    AmiiboCategory.AmiiboSeries,
-                                  ),
-                                  style: isCustom
-                                      ? const TextStyle(fontWeight: .bold)
-                                      : null,
-                                ),
-                                trailing: IconButton.filledTonal(
-                                  icon: const Icon(Icons.create_outlined),
-                                  iconSize: 20.0,
-                                  onPressed: () async {
-                                    final filter = ref.read(
-                                      queryProvider.notifier,
-                                    );
-                                    final figures = filter.customFigures
-                                        .toList();
-                                    final cards = filter.customCards.toList();
-                                    bool save =
-                                        await showDialog<bool>(
-                                          context: context,
-                                          builder: (BuildContext context) =>
-                                              CustomQueryWidget(
-                                                translate.category(
-                                                  AmiiboCategory.AmiiboSeries,
-                                                ),
-                                                figures: figures,
-                                                cards: cards,
-                                              ),
-                                        ) ??
-                                        false;
-                                    if (save)
-                                      await ref
-                                          .read(queryProvider.notifier)
-                                          .updateCustom(figures, cards);
-                                  },
-                                ),
-                                contentPadding: const EdgeInsets.only(
-                                  left: 16.0,
-                                  right: 8.0,
-                                ),
-                                selected: isCustom,
+                                category: _category,
                               ),
-                              const Gap(4.0),
+                              gap4,
                               ListTile(
                                 onTap: () => _onTapTile(.Owned),
                                 leading: const Icon(iconOwned),
@@ -176,7 +120,7 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                                     preferencesExtension.onOwnPrimary,
                                 selected: isOwned,
                               ),
-                              const Gap(4.0),
+                              gap4,
                               ListTile(
                                 onTap: () => _onTapTile(.Wishlist),
                                 leading: const Icon(iconWished),
@@ -193,7 +137,7 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                                     preferencesExtension.onWishPrimary,
                                 selected: isWishlist,
                               ),
-                              const Gap(4.0),
+                              gap4,
                               ListTile(
                                 onTap: () => _onTapTile(.All),
                                 leading: const Icon(Icons.all_inclusive),
@@ -206,113 +150,21 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                                 selected: isAll,
                               ),
                               if (isFiguresShown) ...[
-                                const Gap(4.0),
-                                HookConsumer(
-                                  builder: (context, ref, child) {
-                                    final snapshot = ref.watch(figuresProvider);
-                                    return Material(
-                                      clipBehavior: Clip.antiAlias,
-                                      type: MaterialType.transparency,
-                                      child: ExpansionTile(
-                                        leading: const ImageIcon(
-                                          AssetImage(
-                                            NetworkIcons.amiiboImageUnavailable,
-                                          ),
-                                        ),
-                                        title: Text(translate.figures),
-                                        initiallyExpanded: _figureExpand,
-                                        onExpansionChanged: figureExpand,
-                                        iconColor: theme.iconTheme.color,
-                                        textColor: theme.iconTheme.color,
-                                        collapsedBackgroundColor:
-                                            Colors.transparent,
-                                        backgroundColor: Colors.transparent,
-                                        children: <Widget>[
-                                          _AmiiboTile(
-                                            name: translate.category(
-                                              AmiiboCategory.Figures,
-                                            ),
-                                            isSelected:
-                                                _selectedFigure == null &&
-                                                _category == .Figures,
-                                            icon: const Icon(
-                                              Icons.all_inclusive,
-                                              size: 16,
-                                            ),
-                                            onTap: () => _onTapTile(.Figures),
-                                          ),
-                                          if (snapshot
-                                              is AsyncData<List<String>>)
-                                            for (String series
-                                                in snapshot.value)
-                                              _AmiiboTile(
-                                                name: series,
-                                                isSelected:
-                                                    _category ==
-                                                        AmiiboCategory
-                                                            .Figures &&
-                                                    _selectedFigure == series,
-                                                onTap: () => _onTapTile(
-                                                  .Figures,
-                                                  series,
-                                                ),
-                                              ),
-                                        ],
-                                      ),
-                                    );
-                                  },
+                                gap4,
+                                _FigureTile(
+                                  category: _category,
+                                  expanded: _figureExpand,
+                                  onExpansionChanged: figureExpand,
+                                  onTap: _onTapTile,
                                 ),
                               ],
                               if (isCardsShown) ...[
-                                const Gap(4.0),
-                                HookConsumer(
-                                  builder: (context, ref, child) {
-                                    final snapshot = ref.watch(cardsProvider);
-                                    return Material(
-                                      clipBehavior: Clip.antiAlias,
-                                      type: MaterialType.transparency,
-                                      child: ExpansionTile(
-                                        leading: const Icon(
-                                          Icons.view_carousel,
-                                        ),
-                                        title: Text(translate.cards),
-                                        initiallyExpanded: _cardExpand,
-                                        onExpansionChanged: cardExpand,
-                                        iconColor: theme.iconTheme.color,
-                                        textColor: theme.iconTheme.color,
-                                        collapsedBackgroundColor:
-                                            Colors.transparent,
-                                        backgroundColor: Colors.transparent,
-                                        children: <Widget>[
-                                          _AmiiboTile(
-                                            name: translate.category(
-                                              AmiiboCategory.Cards,
-                                            ),
-                                            isSelected:
-                                                _selectedCard == null &&
-                                                _category == .Cards,
-                                            icon: const Icon(
-                                              Icons.all_inclusive,
-                                              size: 16,
-                                            ),
-                                            onTap: () => _onTapTile(.Cards),
-                                          ),
-                                          if (snapshot
-                                              is AsyncData<List<String>>)
-                                            for (String series
-                                                in snapshot.value)
-                                              _AmiiboTile(
-                                                name: series,
-                                                isSelected:
-                                                    _category == .Cards &&
-                                                    _selectedCard == series,
-                                                onTap: () =>
-                                                    _onTapTile(.Cards, series),
-                                              ),
-                                        ],
-                                      ),
-                                    );
-                                  },
+                                gap4,
+                                CardTile(
+                                  category: _category,
+                                  expanded: _cardExpand,
+                                  onExpansionChanged: cardExpand,
+                                  onTap: _onTapTile,
                                 ),
                               ],
                             ]),
@@ -324,7 +176,7 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                 ),
               ),
             ),
-            const Divider(height: 1.0),
+            const Divider(height: 1),
             ListTile(
               shape: const ContinuousRectangleBorder(),
               dense: true,
@@ -341,9 +193,7 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
         ),
       ),
     );
-    if (overlay == null) {
-      return child;
-    }
+    if (overlay == null) return child;
     return AnnotatedRegion<SystemUiOverlayStyle>(value: overlay!, child: child);
   }
 }
@@ -384,9 +234,7 @@ class _AmiiboTile extends StatelessWidget {
   }
 }
 
-class _HeaderDrawer extends ConsumerWidget {
-  const _HeaderDrawer({Key? key}) : super(key: key);
-
+class const _HeaderDrawer() extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final mediaBrightness = MediaQuery.of(context).platformBrightness;
@@ -395,10 +243,157 @@ class _HeaderDrawer extends ConsumerWidget {
     return DrawerHeader(
       padding: EdgeInsets.zero,
       margin: EdgeInsets.zero,
-      child: Image.asset(
-        NetworkIcons.iconApp,
-        fit: BoxFit.fitHeight,
-        color: color,
+      child: Image.asset(NetworkIcons.iconApp, fit: .fitHeight, color: color),
+    );
+  }
+}
+
+class const _CustomTile({
+  required final VoidCallback onTap,
+  required final AmiiboCategory category,
+}) extends ConsumerWidget {
+  final bool isCustom;
+
+  this : isCustom = category == .AmiiboSeries;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final translate = S.of(context);
+    return ListTile(
+      onTap: onTap,
+      leading: const Icon(Icons.dashboard_customize_rounded),
+      title: Text(
+        translate.category(AmiiboCategory.AmiiboSeries),
+        style: isCustom ? const TextStyle(fontWeight: .bold) : null,
+      ),
+      trailing: IconButton.filledTonal(
+        icon: const Icon(Icons.create_outlined),
+        iconSize: 20,
+        onPressed: () async {
+          final filter = ref.read(queryProvider.notifier);
+          final figures = filter.customFigures.toList();
+          final cards = filter.customCards.toList();
+          bool save =
+              await showDialog<bool>(
+                context: context,
+                builder: (BuildContext context) => CustomQueryWidget(
+                  translate.category(AmiiboCategory.AmiiboSeries),
+                  figures: figures,
+                  cards: cards,
+                ),
+              ) ??
+              false;
+          if (save)
+            await ref.read(queryProvider.notifier).updateCustom(figures, cards);
+        },
+      ),
+      contentPadding: const .only(left: 16, right: 8),
+      selected: isCustom,
+    );
+  }
+}
+
+class const _FigureTile({
+  required final AmiiboCategory category,
+  required final bool expanded,
+  required final ValueChanged<bool> onExpansionChanged,
+  required final void Function(AmiiboCategory category, [String? text]) onTap,
+}) extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final snapshot = ref.watch(figuresProvider);
+    final theme = Theme.of(context);
+    final translate = S.of(context);
+
+    final _selectedFigure = ref.watch(
+      queryProvider.select((query) {
+        final categoryAttributes = query.categoryAttributes;
+        return categoryAttributes.figures.isEmpty
+            ? null
+            : categoryAttributes.figures.first;
+      }),
+    );
+    return Material(
+      clipBehavior: .antiAlias,
+      type: .transparency,
+      child: ExpansionTile(
+        leading: const ImageIcon(
+          AssetImage(NetworkIcons.amiiboImageUnavailable),
+        ),
+        title: Text(translate.figures),
+        initiallyExpanded: expanded,
+        onExpansionChanged: onExpansionChanged,
+        iconColor: theme.iconTheme.color,
+        textColor: theme.iconTheme.color,
+        collapsedBackgroundColor: Colors.transparent,
+        backgroundColor: Colors.transparent,
+        children: <Widget>[
+          _AmiiboTile(
+            name: translate.category(AmiiboCategory.Figures),
+            isSelected: _selectedFigure == null && category == .Figures,
+            icon: const Icon(Icons.all_inclusive, size: 16),
+            onTap: () => onTap(.Figures),
+          ),
+          if (snapshot is AsyncData<List<String>>)
+            for (final series in snapshot.value)
+              _AmiiboTile(
+                name: series,
+                isSelected: category == .Figures && _selectedFigure == series,
+                onTap: () => onTap(.Figures, series),
+              ),
+        ],
+      ),
+    );
+  }
+}
+
+class const CardTile({
+  required final AmiiboCategory category,
+  required final bool expanded,
+  required final ValueChanged<bool> onExpansionChanged,
+  required final void Function(AmiiboCategory category, [String? text]) onTap,
+}) extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final snapshot = ref.watch(cardsProvider);
+    final theme = Theme.of(context);
+    final translate = S.of(context);
+
+    final _selectedCard = ref.watch(
+      queryProvider.select((query) {
+        final categoryAttributes = query.categoryAttributes;
+        return categoryAttributes.cards.isEmpty
+            ? null
+            : categoryAttributes.cards.first;
+      }),
+    );
+    return Material(
+      clipBehavior: .antiAlias,
+      type: .transparency,
+      child: ExpansionTile(
+        leading: const Icon(Icons.view_carousel),
+        title: Text(translate.cards),
+        initiallyExpanded: expanded,
+        onExpansionChanged: onExpansionChanged,
+        iconColor: theme.iconTheme.color,
+        textColor: theme.iconTheme.color,
+        collapsedBackgroundColor: Colors.transparent,
+        backgroundColor: Colors.transparent,
+        children: <Widget>[
+          _AmiiboTile(
+            name: translate.category(AmiiboCategory.Cards),
+            isSelected: _selectedCard == null && category == .Cards,
+            icon: const Icon(Icons.all_inclusive, size: 16),
+            onTap: () => onTap(.Cards),
+          ),
+          if (snapshot is AsyncData<List<String>>)
+            for (final series in snapshot.value)
+              _AmiiboTile(
+                name: series,
+                isSelected: category == .Cards && _selectedCard == series,
+                onTap: () => onTap(.Cards, series),
+              ),
+        ],
       ),
     );
   }

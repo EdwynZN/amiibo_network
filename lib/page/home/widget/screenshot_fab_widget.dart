@@ -1,4 +1,4 @@
-import 'package:amiibo_network/app/configuration/screenshot_service.dart';
+import 'package:amiibo_network/app/configuration/local/screenshot_service.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/service/storage.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';

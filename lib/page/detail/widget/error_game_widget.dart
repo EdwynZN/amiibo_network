@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:amiibo_network/app/configuration/amiibo_info_configuration/configuration.dart';
+import 'package:amiibo_network/app/state/amiibo/amiibo_information.dart';
 import 'package:amiibo_network/entity/game/infrastructure/game_provider.dart';
 import 'package:amiibo_network/page/detail/widget/empty_game.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
@@ -20,14 +20,14 @@ class const ErrorGameWidget(final Object error, {super.key})
       if (error.response != null)
         switch (error.response!.statusCode) {
           case 404:
-            child = const EmptyGames();
-            break;
+            return const EmptyGames();
           default:
-            child = Text(
-              error.response!.statusMessage ?? translate.no_games_found,
-              textAlign: .center,
-            );
-            break;
+            final message = error.response!.statusMessage;
+            if (message != null) {
+              child = Text(message, textAlign: .center);
+            } else {
+              child = const EmptyGames();
+            }
         }
       else if (error.error is SocketException &&
           (error.error as SocketException).osError != null) {
@@ -38,14 +38,15 @@ class const ErrorGameWidget(final Object error, {super.key})
       } else
         child = Text(error.message ?? error.type.name);
     } else if (error is ArgumentError) {
-      child = Text(translate.no_games_found, textAlign: .center);
+      return const EmptyGames();
     } else if (error is SocketException) {
       child = TextButton(
         onPressed: () => ref.invalidate(gameProvider(id)),
         child: Text(translate.socket_exception),
       );
-    } else
+    } else {
       child = Text(error.toString());
+    }
     return Center(
       child: DefaultTextStyle.merge(
         style: Theme.of(context).textTheme.headlineMedium,

@@ -1,6 +1,6 @@
-import 'package:amiibo_network/app/configuration/analytics_provider.dart';
-import 'package:amiibo_network/app/configuration/model/search_result.dart';
-import 'package:amiibo_network/app/configuration/query_provider.dart';
+import 'package:amiibo_network/app/configuration/logger/analytics_provider.dart';
+import 'package:amiibo_network/shared/domain/model/search_result.dart';
+import 'package:amiibo_network/app/state/search/query_provider.dart';
 import 'package:amiibo_network/app/state/collection/amiibo_user_collection_notifier.dart';
 import 'package:amiibo_network/page/home/controller/select_provider.dart';
 import 'package:amiibo_network/page/home/controller/stats_amiibo_provider.dart';
@@ -12,12 +12,12 @@ import 'package:amiibo_network/page/home/widget/screenshot_fab_widget.dart';
 import 'package:amiibo_network/page/search/search_screen.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/routes/route_transitions.dart';
+import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/utils/preferences_constants.dart';
 import 'package:amiibo_network/shared/utils/tablet_utils.dart';
 import 'package:amiibo_network/shared/widget/dash_menu.dart';
 import 'package:amiibo_network/shared/widget/markdown_widget.dart';
 import 'package:flutter/rendering.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -189,7 +189,7 @@ class HomeScreenState extends ConsumerState<HomeScreen>
           child: CustomScrollView(
             slivers: [
               SliverSafeArea(sliver: HomeBodyStats()),
-              SliverGap(72.0),
+              sliverGap72,
             ],
           ),
         ),

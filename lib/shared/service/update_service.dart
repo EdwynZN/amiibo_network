@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:amiibo_network/app/configuration/model/sort_enum.dart';
+import 'package:amiibo_network/shared/domain/model/sort_enum.dart';
 import 'package:amiibo_network/shared/data/drift_sqlite/model/map_converter.dart';
 import 'package:amiibo_network/shared/data/drift_sqlite/source/affiliation_link_dao.dart';
 import 'package:amiibo_network/shared/data/drift_sqlite/source/amiibo_dao.dart';

@@ -1,4 +1,4 @@
-import 'package:amiibo_network/app/configuration/data_providers.dart';
+import 'package:amiibo_network/app/configuration/local/configuration.dart';
 import 'package:amiibo_network/entity/affiliation_product/domain/repository/affiliation_repository.dart';
 import 'package:amiibo_network/entity/affiliation_product/domain/model/affiliation_link_read_model.dart';
 import 'package:amiibo_network/shared/data/drift_sqlite/source/affiliation_link_dao.dart';

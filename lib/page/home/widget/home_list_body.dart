@@ -1,15 +1,14 @@
 import 'dart:math';
 
 import 'package:amiibo_network/app/state/collection/amiibo_user_collection_notifier.dart';
-import 'package:amiibo_network/app/state/lock_provider.dart';
-import 'package:amiibo_network/app/state/preferences_provider.dart';
+import 'package:amiibo_network/app/state/user_preferences/lock_provider.dart';
+import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:amiibo_network/entity/amiibo_info/model/amiibo_info.dart';
 import 'package:amiibo_network/page/home/widget/empty_home_widget.dart';
 import 'package:amiibo_network/page/home/widget/home_tile_widget.dart';
 import 'package:amiibo_network/shared/utils/amiibo_asset_util.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -175,7 +174,7 @@ class const _LoadingTile() extends HookWidget {
               ),
             ),
           ),
-          const Gap(32),
+          gap32,
         ],
       ),
     );
