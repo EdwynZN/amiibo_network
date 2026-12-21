@@ -355,7 +355,7 @@ class const CardTile({
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final snapshot = ref.watch(figuresProvider);
+    final snapshot = ref.watch(cardsProvider);
     final theme = Theme.of(context);
     final translate = S.of(context);
 

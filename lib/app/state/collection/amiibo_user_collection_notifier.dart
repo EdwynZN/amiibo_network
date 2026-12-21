@@ -3,7 +3,6 @@ import 'package:amiibo_network/entity/amiibo_info/infrastructure/configuration.d
 import 'package:amiibo_network/entity/amiibo_info/model/amiibo_info.dart';
 import 'package:amiibo_network/entity/amiibo_info/model/amiibo_user_collection_attributes.dart';
 import 'package:amiibo_network/entity/amiibo_info/model/stat.dart';
-import 'package:amiibo_network/shared/domain/model/search_result.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'amiibo_user_collection_notifier.g.dart';
