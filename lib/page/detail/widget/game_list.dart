@@ -9,6 +9,7 @@ import 'package:amiibo_network/page/detail/widget/empty_game.dart';
 import 'package:amiibo_network/page/detail/widget/error_game_widget.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/resources/resources.dart';
+import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sliver_tools/sliver_tools.dart';
@@ -28,27 +29,28 @@ class GameListWidget extends ConsumerWidget {
             final games = <Widget>[
               if (platforms.gamesSwitch != null &&
                   platforms.gamesSwitch!.isNotEmpty)
-                _PlatformGameList(
+                _PlatformGameListV2(
                   games: platforms.gamesSwitch!,
                   title: translate.switch_platform,
                   asset: NetworkIcons.switchPlatform,
                 ),
               if (platforms.games3DS != null && platforms.games3DS!.isNotEmpty)
-                _PlatformGameList(
+                _PlatformGameListV2(
                   games: platforms.games3DS!,
                   title: translate.console_3DS_platform,
                   asset: NetworkIcons.dsPlatform,
                 ),
               if (platforms.gamesWiiU != null &&
                   platforms.gamesWiiU!.isNotEmpty)
-                _PlatformGameList(
+                _PlatformGameListV2(
                   games: platforms.gamesWiiU!,
                   title: translate.wiiu_platform,
                   asset: NetworkIcons.wiiUPlatform,
                 ),
             ];
-            if (games.isEmpty) games.add(const EmptyGames());
-            return MultiSliver(children: games);
+            if (games.isNotEmpty) return SliverMainAxisGroup(slivers: games);
+            return const SliverToBoxAdapter(child: EmptyGames());
+            
           },
           loading: () =>
               const SliverToBoxAdapter(child: LinearProgressIndicator()),
@@ -62,12 +64,12 @@ class GameListWidget extends ConsumerWidget {
   }
 }
 
-class _PlatformGameList extends StatelessWidget {
+class _PlatformGameListV2 extends StatelessWidget {
   final List<Game> games;
   final String title;
   final String asset;
 
-  const _PlatformGameList({
+  const _PlatformGameListV2({
     Key? key,
     required this.games,
     required this.title,
@@ -79,49 +81,8 @@ class _PlatformGameList extends StatelessWidget {
     final theme = Theme.of(context);
     final showUsage = Localizations.localeOf(context).languageCode
         .contains('en');
-    final delegate = SliverChildBuilderDelegate((context, index) {
-      if (index.isOdd)
-        return const Divider(
-          height: 0.0,
-          indent: 16.0,
-          endIndent: 16.0,
-          thickness: 1.0,
-        );
-      final int itemIndex = index ~/ 2;
-      final game = games[itemIndex];
-      if (!showUsage || game.usage == null || game.usage!.isEmpty)
-        return ListTile(
-          minVerticalPadding: kMaterialListPadding.vertical,
-          title: Text(game.name),
-        );
-      final bool unique = game.usage!.length == 1;
-      final String text = game.usage!.first.use;
-      late final Widget subtitle;
-      if (unique) {
-        subtitle = _Subtitle(subtitle: text);
-        return ListTile(
-          minVerticalPadding: kMaterialListPadding.vertical,
-          title: Text(game.name),
-          subtitle: subtitle,
-          isThreeLine: true,
-        );
-      }
-      subtitle = _Subtitle(subtitle: text, count: game.usage!.length - 1);
-      return Theme(
-        data: theme.copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
-          title: Text(game.name),
-          subtitle: subtitle,
-          children: [
-            for (AmiiboUsage usage in game.usage!.sublist(1))
-              ListTile(
-                dense: true,
-                title: Text(usage.use, style: theme.textTheme.titleSmall),
-              ),
-          ],
-        ),
-      );
-    }, childCount: math.max(0, games.length * 2 - 1));
+    final outlined = theme.colorScheme.primary;
+    final divider = Divider(height: 0, color: outlined);
     return MultiSliver(
       pushPinnedChildren: true,
       children: [
@@ -129,7 +90,89 @@ class _PlatformGameList extends StatelessWidget {
           pinned: true,
           delegate: _SliverAnimatedPersistentHeader(title: title, asset: asset),
         ),
-        SliverList(delegate: delegate),
+        SliverPadding(
+          padding: horizontalPadding12,
+          sliver: DecoratedSliver(
+            decoration: ShapeDecoration(
+              color: ElevationOverlay.applySurfaceTint(
+                theme.colorScheme.surface,
+                theme.brightness == .dark ? Colors.black87 : Colors.white,
+                4,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: .all(.circular(16)),
+                side: .new(color: outlined),
+              ),
+            ),
+            sliver: SliverList.separated(
+              itemCount: games.length,
+              itemBuilder: (context, itemIndex) {
+                const titleStyle = TextStyle(fontSize: 14, fontWeight: .w700);
+                final game = games[itemIndex];
+                final usage = game.usage;
+                if (!showUsage || usage == null || usage.isEmpty) {
+                  return ListTile(
+                    textColor: theme.colorScheme.onSurface,
+                    visualDensity: const .new(vertical: -1),
+                    titleTextStyle: titleStyle,
+                    minVerticalPadding: kMaterialListPadding.vertical,
+                    title: Text(game.name),
+                  );
+                }
+                final unique = usage.length == 1;
+                final text = usage.first.use;
+                final Widget subtitle;
+                if (unique) {
+                  subtitle = _Subtitle(subtitle: text);
+                  return ListTile(
+                    textColor: theme.colorScheme.onSurface,
+                    visualDensity: const .new(vertical: -1),
+                    minVerticalPadding: kMaterialListPadding.vertical,
+                    titleTextStyle: titleStyle,
+                    title: Text(game.name),
+                    subtitle: subtitle,
+                    isThreeLine: true,
+                  );
+                }
+                subtitle = _Subtitle(subtitle: text, count: usage.length - 1);
+                return Theme(
+                  data: theme.copyWith(
+                    dividerColor: Colors.transparent,
+                    listTileTheme: theme.listTileTheme.copyWith(
+                      shape: const RoundedRectangleBorder(),
+                    ),
+                  ),
+                  child: ExpansionTile(
+                    backgroundColor: Colors.transparent,
+                    childrenPadding: horizontalPadding4,
+                    collapsedShape: const RoundedRectangleBorder(),
+                    shape: const RoundedRectangleBorder(),
+                    visualDensity: const .new(vertical: -1),
+                    title: Text(game.name, style: titleStyle),
+                    subtitle: subtitle,
+                    children: [
+                      for (final usage in usage.sublist(1))
+                        ListTile(
+                          visualDensity: const .new(vertical: -2),
+                          dense: true,
+                          title: Text(
+                            usage.use,
+                            style: theme.primaryTextTheme.labelLarge?.copyWith(
+                              fontSize: 12,
+                              fontWeight: .w500,
+                              color: theme.colorScheme.onSurface,
+                              letterSpacing: 0.15,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              },
+              separatorBuilder: (_, _) => divider,
+            ), //SliverList(delegate: delegate),
+          ),
+        ),
       ],
     );
   }
@@ -155,18 +198,17 @@ class _Subtitle extends StatelessWidget {
                 const TextSpan(text: ' '),
                 TextSpan(
                   text: translate.amiibo_usage_count(count!),
-                  style: theme.primaryTextTheme.titleSmall?.copyWith(
-                    color: theme.colorScheme.onSurface,
-                    fontWeight: .w900,
-                  ),
+                  style: .new(fontWeight: .w900),
                 ),
               ],
       ),
       style: theme.primaryTextTheme.labelLarge?.copyWith(
+        fontSize: 12,
+        fontWeight: .normal,
         color: theme.colorScheme.onSurface,
         letterSpacing: 0.15,
       ),
-      overflow: TextOverflow.ellipsis,
+      overflow: .ellipsis,
       maxLines: 2,
     );
   }
@@ -195,10 +237,16 @@ class _SliverAnimatedPersistentHeader extends SliverPersistentHeaderDelegate {
   ) {
     final theme = Theme.of(context);
     final appBarTheme = AppBarTheme.of(context);
-    final bool isPinned = shrinkOffset > maxExtent - minExtent;
+    final isPinned = shrinkOffset > maxExtent - minExtent;
     final Color color;
     final double elevation;
+    var foregroundColor = isPinned
+        ? appBarTheme.iconTheme?.color
+        : theme.iconTheme.color;
     if (isPinned) {
+      foregroundColor = isPinned
+          ? appBarTheme.iconTheme?.color
+          : theme.iconTheme.color;
       elevation = appBarTheme.scrolledUnderElevation ?? 4.0;
       color = ElevationOverlay.applySurfaceTint(
         appBarTheme.backgroundColor ?? theme.primaryColor,
@@ -211,36 +259,36 @@ class _SliverAnimatedPersistentHeader extends SliverPersistentHeaderDelegate {
         appBarTheme.backgroundColor ?? theme.primaryColor,
         appBarTheme.surfaceTintColor,
         elevation,
-      );
+      ).withAlpha(0);
     }
     return SizedBox(
       height: math.max(minExtent, maxExtent - shrinkOffset),
       child: AnimatedPhysicalModel(
         duration: kThemeAnimationDuration,
         child: ListTileTheme.merge(
-          horizontalTitleGap: 32.0,
-          textColor: isPinned
-              ? appBarTheme.iconTheme?.color
-              : theme.iconTheme.color,
-          iconColor: isPinned
-              ? appBarTheme.backgroundColor ?? theme.iconTheme.color
-              : theme.iconTheme.color,
+          horizontalTitleGap: 4,
+          textColor: foregroundColor,
+          minVerticalPadding: 24,
+          contentPadding: horizontalPadding16,
           child: ListTile(
+            visualDensity: const .new(vertical: -2),
+            minLeadingWidth: 16,
             leading: Image.asset(
               asset,
-              cacheHeight: 24,
-              cacheWidth: 24,
-              height: 24,
-              width: 24,
-              colorBlendMode: BlendMode.srcATop,
-              color: isPinned
-                  ? appBarTheme.iconTheme?.color
-                  : theme.iconTheme.color,
+              cacheHeight: 16,
+              cacheWidth: 16,
+              height: 16,
+              width: 16,
+              colorBlendMode: .srcATop,
+              color: foregroundColor,
             ),
-            title: Text(title),
+            title: Text(
+              title,
+              style: const .new(fontSize: 14, fontWeight: .bold),
+            ),
           ),
         ),
-        shape: BoxShape.rectangle,
+        shape: .rectangle,
         animateShadowColor: false,
         elevation: 0,
         color: color,

@@ -14,6 +14,7 @@ const horizontalPadding48 = EdgeInsets.symmetric(horizontal: 48);
 const verticalPadding2 = EdgeInsets.symmetric(vertical: 2);
 const verticalPadding4 = EdgeInsets.symmetric(vertical: 4);
 const verticalPadding8 = EdgeInsets.symmetric(vertical: 8);
+const verticalPadding12 = EdgeInsets.symmetric(vertical: 12);
 const verticalPadding16 = EdgeInsets.symmetric(vertical: 16);
 
 const bottomPadding4 = EdgeInsets.only(bottom: 4);
