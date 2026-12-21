@@ -15,7 +15,7 @@ description: An Amiibo collection app designed to allow you to keep track of
 version: 3.0.1+97
 
 environment:
-  sdk: ^3.13.0
+  sdk: ^3.14.0
   flutter: 3.50.1
 
 publish_to: none
