@@ -30,6 +30,7 @@ const lbrPadding12 = EdgeInsets.fromLTRB(12, 0, 12, 12);
 const lbrPadding16 = EdgeInsets.fromLTRB(16, 0, 16, 16);
 const lbrPadding24 = EdgeInsets.fromLTRB(24, 0, 24, 24);
 
+const allPadding2 = EdgeInsets.all(2);
 const allPadding4 = EdgeInsets.all(4);
 const allPadding8 = EdgeInsets.all(8);
 const allPadding10 = EdgeInsets.all(10);

@@ -13,14 +13,13 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final S translate = S.of(context);
-    final theme = Theme.of(context);
     const divider = SliverToBoxAdapter(child: Divider(height: 16));
     final body = Scrollbar(
       child: CustomScrollView(
         slivers: [
           sliverGap16,
           const CollectionSettingsWidget(),
-          divider,
+          sliverGap16,
           const FeatureListWidget(),
           divider,
           const AppearanceListWidget(),
@@ -33,8 +32,9 @@ class SettingsPage extends StatelessWidget {
       ),
     );
     return ListTileTheme.merge(
-      iconColor: theme.colorScheme.onSurface,
-      textColor: theme.colorScheme.onSurface,
+      dense: true,
+      visualDensity: .compact,
+      shape: const RoundedRectangleBorder(),
       horizontalTitleGap: 8.0,
       child: Scaffold(
         appBar: AppBar(title: Text(translate.settings)),

@@ -4,9 +4,9 @@ import 'package:amiibo_network/app/state/search/query_provider.dart';
 import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:amiibo_network/feature/collection/application/input/update_collection_input.dart';
 import 'package:amiibo_network/feature/collection/infrastructure/configuration/configuration.dart';
+import 'package:amiibo_network/page/settings/widget/setting_card.dart';
 import 'package:amiibo_network/page/settings/widget/tile_settings.dart';
 import 'package:amiibo_network/shared/domain/model/amiibo_category_enum.dart';
-import 'package:amiibo_network/shared/domain/model/hidden_types.dart';
 import 'package:amiibo_network/shared/domain/model/search_result.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/resources/resources.dart';
@@ -104,23 +104,38 @@ class _CollectionWidgetState extends ConsumerState<CollectionSettingsWidget> {
     final translate = S.of(context);
     return SliverPadding(
       padding: horizontalPadding16,
-      sliver: SliverList.list(
-        children: [
-          TitleSetting(title: translate.collection),
-          gap4,
-          const _ResetCollection(),
-          const _SaveCollection(),
-          ListSettings(
-            title: translate.export,
-            subtitle: translate.export_subtitle,
-            icon: const ImageIcon(AssetImage(NetworkIcons.fileExport)),
-            onTap: _writePermission,
-          ),
-          ListSettings(
-            title: translate.import,
-            subtitle: translate.import_subtitle,
-            icon: const ImageIcon(AssetImage(NetworkIcons.fileImport)),
-            onTap: _openFileExplorer,
+      sliver: SliverMainAxisGroup(
+        slivers: [
+          SliverToBoxAdapter(child: TitleSetting(title: translate.collection)),
+          sliverGap4,
+          SettingCard(
+            sliver: SliverList.list(
+              children: [
+                Material(type: .transparency, child: const _SaveCollection()),
+                const SettingDivider(),
+                Material(
+                  type: .transparency,
+                  child: ListSettings(
+                    title: translate.export,
+                    subtitle: translate.export_subtitle,
+                    icon: const ImageIcon(AssetImage(NetworkIcons.fileExport)),
+                    onTap: _writePermission,
+                  ),
+                ),
+                const SettingDivider(),
+                Material(
+                  type: .transparency,
+                  child: ListSettings(
+                    title: translate.import,
+                    subtitle: translate.import_subtitle,
+                    icon: const ImageIcon(AssetImage(NetworkIcons.fileImport)),
+                    onTap: _openFileExplorer,
+                  ),
+                ),
+                const SettingDivider(),
+                Material(type: .transparency, child: const _ResetCollection()),
+              ],
+            ),
           ),
         ],
       ),
@@ -186,8 +201,8 @@ class __SaveCollectionState extends ConsumerState<_SaveCollection> {
       onTap: () async {
         if (!(await permissionGranted(scaffoldState))) return;
         final hidden = ref.watch(hiddenCategoryProvider);
-        final isFiguresShown = hidden == null || hidden != HiddenType.Figures;
-        final isCardsShown = hidden == null || hidden != HiddenType.Cards;
+        final isFiguresShown = hidden == null || hidden != .Figures;
+        final isCardsShown = hidden == null || hidden != .Cards;
         final filter = ref.read(queryProvider.notifier);
         final List<String> figures = isFiguresShown
             ? filter.customFigures.toList()
@@ -208,7 +223,7 @@ class __SaveCollectionState extends ConsumerState<_SaveCollection> {
         if (save && (figures.isNotEmpty || cards.isNotEmpty)) {
           bool equalFigures = false;
           bool equalCards = false;
-          AmiiboCategory category = AmiiboCategory.All;
+          AmiiboCategory category = .All;
           final listOfFigures = await ref.read(figuresProvider.future);
           final listOfCards = await ref.read(cardsProvider.future);
           if (figures.isNotEmpty) {
@@ -218,11 +233,11 @@ class __SaveCollectionState extends ConsumerState<_SaveCollection> {
             equalCards = QueryNotifier.checkEquality(cards, listOfCards);
           }
           if (equalFigures && cards.isEmpty) {
-            category = AmiiboCategory.Figures;
+            category = .Figures;
           } else if (equalCards && figures.isEmpty) {
-            category = AmiiboCategory.Cards;
+            category = .Cards;
           } else if (!equalCards || !equalFigures) {
-            category = AmiiboCategory.AmiiboSeries;
+            category = .AmiiboSeries;
           }
           await _saveCollection(category, figures, cards);
         }
@@ -268,7 +283,9 @@ class _ResetCollection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final S translate = S.of(context);
+    final colorScheme = ColorScheme.of(context);
     return ListSettings(
+      primaryColor: colorScheme.error,
       title: translate.reset,
       subtitle: translate.resetSubtitle,
       icon: const Icon(Icons.restart_alt),

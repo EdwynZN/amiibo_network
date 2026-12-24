@@ -5,6 +5,8 @@ class ListSettings({
   final String? subtitle,
   final Widget? icon,
   final VoidCallback? onTap,
+  final Color? primaryColor,
+  final Widget? trailing,
   super.key,
 }) extends StatelessWidget {
   @override
@@ -12,21 +14,31 @@ class ListSettings({
     final theme = Theme.of(context);
     final style = theme.textTheme.labelLarge;
     return ListTile(
-      minVerticalPadding: 12.0,
-      visualDensity: subtitle == null ? null : const .new(vertical: -2.5),
+      iconColor: primaryColor,
+      titleTextStyle: style?.copyWith(
+        fontSize: 16,
+        height: 1.4,
+        letterSpacing: -0.1,
+        fontWeight: .w500,
+        color: primaryColor,
+      ),
+      subtitleTextStyle: style?.copyWith(
+        fontSize: 12,
+        height: 1.3,
+        letterSpacing: -0.1,
+        fontWeight: .normal,
+      ),
+      minTileHeight: 56,
+      contentPadding: EdgeInsetsDirectional.only(start: 16, end: 8),
       title: Text(
         title,
-        style: style?.copyWith(letterSpacing: 0.1, fontWeight: .w500),
+        style: const .new(fontSize: 16, height: 1.4, fontWeight: .w500),
       ),
       subtitle: subtitle == null
           ? null
-          : Text(
-              subtitle!,
-              softWrap: false,
-              overflow: .ellipsis,
-              style: style?.copyWith(letterSpacing: -0.1, fontWeight: .normal),
-            ),
+          : Text(subtitle!, softWrap: false, overflow: .ellipsis),
       onTap: onTap,
+      trailing: trailing,
       leading: icon,
     );
   }
@@ -36,12 +48,15 @@ class const TitleSetting({required final String title, super.key})
     extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Text(
       title,
       textAlign: .start,
       maxLines: 1,
-      style: Theme.of(context).textTheme.bodyMedium
-          ?.copyWith(fontWeight: .w500),
+      style: theme.textTheme.bodyMedium?.copyWith(
+        fontWeight: .w500,
+        color: theme.primaryColor,
+      ),
     );
   }
 }
@@ -52,36 +67,35 @@ class const SwitchListSettings({
   final String? subtitle,
   final Widget? icon,
   final ValueChanged<bool>? onChanged,
+  final Color? primaryColor,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.textTheme.labelLarge;
-    return ListTileTheme.merge(
-      minVerticalPadding: 12.0,
-      child: SwitchListTile.adaptive(
-        contentPadding: const .only(left: 16.0, right: 8.0),
-        value: value,
-        onChanged: onChanged,
-        visualDensity: subtitle == null ? null : const .new(vertical: -2.5),
-        title: Text(
-          title,
-          style: style?.copyWith(letterSpacing: 0.1, fontWeight: .w500),
-        ),
-        subtitle: subtitle == null
-            ? null
-            : Text(
-                subtitle!,
-                softWrap: false,
-                overflow: .ellipsis,
-                style: style?.copyWith(
-                  letterSpacing: -0.1,
-                  fontWeight: .normal,
-                ),
-              ),
-        secondary: icon,
-        controlAffinity: .trailing,
-      ),
+    final titleStyle = style?.copyWith(
+      fontSize: 16,
+      height: 1.4,
+      letterSpacing: -0.1,
+      fontWeight: .w500,
+      color: primaryColor,
+    );
+    final subtitleStyle = style?.copyWith(
+      fontSize: 12,
+      height: 1.3,
+      letterSpacing: -0.1,
+      fontWeight: .normal,
+    );
+    return SwitchListTile.adaptive(
+      visualDensity: const .new(vertical: -2.5),
+      contentPadding: const .only(left: 16, right: 8),
+      value: value,
+      onChanged: onChanged,
+      title: Text(title, style: titleStyle),
+      isThreeLine: subtitle != null,
+      subtitle: subtitle == null ? null : Text(subtitle!, style: subtitleStyle),
+      secondary: icon,
+      controlAffinity: .trailing,
     );
   }
 }
