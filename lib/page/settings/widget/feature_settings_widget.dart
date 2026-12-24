@@ -23,7 +23,7 @@ class const FeatureListWidget({super.key}) extends ConsumerWidget {
           SliverToBoxAdapter(
             child: TitleSetting(title: S.of(context).features),
           ),
-          sliverGap4,
+          sliverGap8,
           SliverToBoxAdapter(
             child: ConstrainedBox(
               constraints: const .new(minWidth: 400, maxWidth: 450),
@@ -77,6 +77,7 @@ class const FeatureListWidget({super.key}) extends ConsumerWidget {
                             ? translate.amazon_link_setting_subtitle
                             : selected.link.toString(),
                         icon: const ImageIcon(AssetImage(NetworkIcons.amazon)),
+                        trailing: const Icon(Icons.chevron_right_outlined),
                         onTap: () async {
                           final result = await amazonLinkBottomSheet(
                             context,

@@ -28,7 +28,9 @@ class ListSettings({
         letterSpacing: -0.1,
         fontWeight: .normal,
       ),
-      minTileHeight: 56,
+      minTileHeight: 48,
+      visualDensity: .compact,
+      minVerticalPadding: 8,
       contentPadding: EdgeInsetsDirectional.only(start: 16, end: 8),
       title: Text(
         title,
@@ -87,6 +89,7 @@ class const SwitchListSettings({
       fontWeight: .normal,
     );
     return SwitchListTile.adaptive(
+      minTileHeight: 56,
       visualDensity: const .new(vertical: -2.5),
       contentPadding: const .only(left: 16, right: 8),
       value: value,

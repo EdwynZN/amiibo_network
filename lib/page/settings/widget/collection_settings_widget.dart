@@ -107,7 +107,7 @@ class _CollectionWidgetState extends ConsumerState<CollectionSettingsWidget> {
       sliver: SliverMainAxisGroup(
         slivers: [
           SliverToBoxAdapter(child: TitleSetting(title: translate.collection)),
-          sliverGap4,
+          sliverGap8,
           SettingCard(
             sliver: SliverList.list(
               children: [
