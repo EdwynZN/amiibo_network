@@ -1,3 +1,4 @@
+import 'package:amiibo_network/app/configuration/local/configuration.dart';
 import 'package:amiibo_network/app/configuration/local/screenshot_service.dart';
 import 'package:amiibo_network/app/configuration/local/service_provider.dart';
 import 'package:amiibo_network/app/state/search/query_provider.dart';
@@ -10,7 +11,6 @@ import 'package:amiibo_network/shared/domain/model/amiibo_category_enum.dart';
 import 'package:amiibo_network/shared/domain/model/search_result.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/resources/resources.dart';
-import 'package:amiibo_network/shared/service/notification_service.dart';
 import 'package:amiibo_network/shared/service/storage.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/template/selected_chip.dart';
@@ -87,7 +87,7 @@ class _CollectionWidgetState extends ConsumerState<CollectionSettingsWidget> {
       final _service = ref.read(amiiboServiceProvider);
       final amiibos = await _service.fetchAllAmiibo();
       openSnackBar(translate.savingCollectionMessage);
-      await NotificationService.saveJsonFile(
+      await ref.read(notificationServiceProvider).saveJsonFile(
         title: translate.notificationTitle,
         actionNotificationTitle: translate.actionText,
         amiibos: amiibos,
@@ -256,8 +256,8 @@ class _ResetCollection extends ConsumerWidget {
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text(translate.resetTitleDialog),
-          titlePadding: const EdgeInsets.all(12),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+          titlePadding: const .all(12),
+          contentPadding: const .symmetric(horizontal: 12),
           content: Text(translate.resetContent),
           actions: <Widget>[
             TextButton(

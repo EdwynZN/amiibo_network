@@ -1,4 +1,5 @@
 import 'package:amiibo_network/shared/data/drift_sqlite/source/drift_database.dart';
+import 'package:amiibo_network/shared/service/notification_service.dart';
 import 'package:amiibo_network/shared/service/update_service.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,3 +20,6 @@ AppDatabase database(Ref ref) {
 @riverpod
 UpdateService updateService(Ref ref) =>
     .new(database: ref.watch(databaseProvider));
+
+@Riverpod(keepAlive: true)
+NotificationService notificationService(Ref ref) => NotificationService();

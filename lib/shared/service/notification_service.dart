@@ -8,7 +8,11 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-abstract interface class _NotificationService {
+abstract interface class NotificationService {
+  factory NotificationService() => Platform.isAndroid
+      ? _PlatformNotificationService()
+      : _NoNotificationService();
+
   Future<bool> sendNotification(Map<String, dynamic> args);
 
   Future<bool> saveImage(Map<String, dynamic> args);
@@ -22,15 +26,15 @@ abstract interface class _NotificationService {
 }
 
 /// No-op implementation
-class _NoNotificationService implements _NotificationService {
+class _NoNotificationService implements NotificationService {
   const _NoNotificationService();
 
   @override
   Future<bool> sendNotification(Map<String, dynamic> args) =>
-      Future.value(false);
+      Future.syncValue(false);
 
   @override
-  Future<bool> saveImage(Map<String, dynamic> args) => Future.value(false);
+  Future<bool> saveImage(Map<String, dynamic> args) => Future.syncValue(false);
 
   @override
   Future<bool> saveJsonFile({
@@ -38,10 +42,10 @@ class _NoNotificationService implements _NotificationService {
     required String actionNotificationTitle,
     required String name,
     required List<Amiibo> amiibos,
-  }) => Future.value(false);
+  }) => Future.syncValue(false);
 }
 
-class _PlatformNotificationService implements _NotificationService {
+class _PlatformNotificationService implements NotificationService {
   const _PlatformNotificationService();
   static const _channel = const MethodChannel(
     "com.dartz.amiibo_network/notification",
@@ -100,43 +104,4 @@ List<int> _convertToString(List<Amiibo> amiibos) {
       .toList();
   final encoder = JsonUtf8Encoder();
   return encoder.convert(localReadJson);
-}
-
-class NotificationService {
-  const NotificationService._(this._service);
-  factory NotificationService() =>
-      _instance ??= NotificationService._(
-        Platform.isAndroid
-            ? _PlatformNotificationService()
-            : _NoNotificationService(),
-      );
-
-  final _NotificationService _service;
-
-  static NotificationService? _instance;
-
-  static Future<bool> sendNotification(Map<String, dynamic> args) async {
-    final instance = NotificationService();
-    return instance._service.sendNotification(args);
-  }
-
-  static Future<bool> saveImage(Map<String, dynamic> args) async {
-    final instance = NotificationService();
-    return instance._service.saveImage(args);
-  }
-
-  static Future<bool> saveJsonFile({
-    required String title,
-    required String actionNotificationTitle,
-    required String name,
-    required List<Amiibo> amiibos,
-  }) async {
-    final instance = NotificationService();
-    return instance._service.saveJsonFile(
-      title: title,
-      actionNotificationTitle: actionNotificationTitle,
-      name: name,
-      amiibos: amiibos,
-    );
-  }
 }

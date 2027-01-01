@@ -1,3 +1,4 @@
+import 'package:amiibo_network/app/configuration/local/configuration.dart';
 import 'package:amiibo_network/shared/domain/model/search_result.dart';
 import 'package:amiibo_network/app/state/search/query_provider.dart';
 import 'package:amiibo_network/app/configuration/local/service_provider.dart';
@@ -20,6 +21,7 @@ class ScreenshotNotifier extends _$ScreenshotNotifier {
   late Screenshot _screenshot;
   late ThemeModeNotifier _themeMode;
   late UserPreferencesNotifier _localPreferences;
+  late NotificationService _notificationService;
 
   @override
   Future<bool> build() async {
@@ -27,6 +29,7 @@ class ScreenshotNotifier extends _$ScreenshotNotifier {
     _localPreferences = ref.watch(personalProvider.notifier);
     _themeMode = ref.watch(themeModeProvider.notifier);
     _screenshot = ref.watch(_screenshotServiceProvider);
+    _notificationService = ref.watch(notificationServiceProvider);
 
     return true;
   }
@@ -85,7 +88,7 @@ class ScreenshotNotifier extends _$ScreenshotNotifier {
           'buffer': buffer,
           'name': '${name}_$dateTaken',
         };
-        return await NotificationService.saveImage(notificationArgs);
+        return await _notificationService.saveImage(notificationArgs);
       }
       return false;
     });
@@ -147,7 +150,7 @@ class ScreenshotNotifier extends _$ScreenshotNotifier {
           'buffer': buffer,
           'name': '${name}_$dateTaken',
         };
-        await NotificationService.saveImage(notificationArgs);
+        await _notificationService.saveImage(notificationArgs);
       }
       return false;
     });
