@@ -1,6 +1,6 @@
 import 'package:amiibo_network/app/state/amiibo/amiibo_information.dart';
 import 'package:amiibo_network/entity/game/model/game.dart';
-import 'package:amiibo_network/shared/utils/urls_constants.dart' show apiUrl;
+import 'package:amiibo_network/shared/utils/urls_constants.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -27,7 +27,7 @@ Dio _dio(Ref ref) {
   final dioCacheInterceptor = DioCacheInterceptor(options: cacheOptions);
 
   final dio = Dio(
-    .new(baseUrl: apiUrl, connectTimeout: const .new(seconds: 5)),
+    .new(baseUrl: URLConstants.apiUrl, connectTimeout: const .new(seconds: 5)),
   );
 
   return dio..interceptors.add(dioCacheInterceptor);

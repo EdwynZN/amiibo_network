@@ -1,3 +1,4 @@
+import 'package:amiibo_network/app/configuration/properties/configuration.dart';
 import 'package:amiibo_network/app/state/theme/theme_provider.dart';
 import 'package:amiibo_network/page/settings/widget/setting_card.dart';
 import 'package:amiibo_network/page/settings/widget/tile_settings.dart';
@@ -5,14 +6,12 @@ import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/resources/resources.dart';
 import 'package:amiibo_network/shared/utils/format_color_on_theme.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';
-import 'package:amiibo_network/shared/utils/urls_constants.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:launch_app_store/launch_app_store.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class const SupportListWidget({super.key}) extends ConsumerWidget {
-
   Future<void> _launchURL(String url, BuildContext context) async {
     final uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {
@@ -30,6 +29,7 @@ class const SupportListWidget({super.key}) extends ConsumerWidget {
     final mediaBrightness = MediaQuery.of(context).platformBrightness;
     final themeMode = ref.watch(themeModeProvider);
     final color = colorOnThemeMode(themeMode, mediaBrightness);
+    final supportConfig = ref.watch(supportConfigPropertiesProvider);
     return SliverPadding(
       padding: horizontalPadding16,
       sliver: SliverMainAxisGroup(
@@ -45,7 +45,7 @@ class const SupportListWidget({super.key}) extends ConsumerWidget {
                     title: 'Github',
                     icon: const ImageIcon(AssetImage(NetworkIcons.github)),
                     trailing: const Icon(Icons.chevron_right_outlined),
-                    onTap: () => _launchURL(github, context),
+                    onTap: () => _launchURL(supportConfig.github, context),
                   ),
                 ),
                 const SettingDivider(),
@@ -55,7 +55,8 @@ class const SupportListWidget({super.key}) extends ConsumerWidget {
                     title: translate.reportBug,
                     icon: const Icon(Icons.bug_report_outlined),
                     trailing: const Icon(Icons.chevron_right_outlined),
-                    onTap: () => _launchURL(reportIssue, context),
+                    onTap: () =>
+                        _launchURL(supportConfig.reportIssueWebsite, context),
                   ),
                 ),
                 const SettingDivider(),
@@ -89,7 +90,7 @@ class const SupportListWidget({super.key}) extends ConsumerWidget {
                       color: color,
                     ),
                     trailing: const Icon(Icons.chevron_right_outlined),
-                    onTap: () => _launchURL(reportIssue, context),
+                    onTap: () => _launchURL(supportConfig.kofi, context),
                   ),
                 ),
               ],
