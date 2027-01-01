@@ -8,7 +8,7 @@ class const SettingCard({required final Widget sliver, super.key})
     final outlined = theme.colorScheme.primary;
     return DecoratedSliver(
       decoration: ShapeDecoration(
-        color: theme.colorScheme.surface,
+        color: theme.colorScheme.surfaceContainerLowest,
         shape: RoundedRectangleBorder(
           borderRadius: const .all(.circular(16)),
           side: .new(color: outlined, strokeAlign: 1),

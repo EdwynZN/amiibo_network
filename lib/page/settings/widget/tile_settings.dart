@@ -28,7 +28,7 @@ class ListSettings({
         letterSpacing: -0.1,
         fontWeight: .normal,
       ),
-      minTileHeight: 48,
+      minTileHeight: 56,
       visualDensity: .compact,
       minVerticalPadding: 8,
       contentPadding: EdgeInsetsDirectional.only(start: 16, end: 8),
