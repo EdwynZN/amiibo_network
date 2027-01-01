@@ -222,7 +222,8 @@ class _AmiiboTile extends StatelessWidget {
             padding: const .all(4.0),
             child: FittedBox(
               fit: .scaleDown,
-              child: icon ??
+              child:
+                  icon ??
                   Text(
                     name.characters.first.toUpperCase(),
                     style: const TextStyle(fontWeight: .bold),
@@ -360,8 +361,10 @@ class const _FigureTile({
         onExpansionChanged: onExpansionChanged,
         iconColor: theme.iconTheme.color,
         textColor: theme.iconTheme.color,
-        collapsedBackgroundColor: Colors.transparent,
-        backgroundColor: Colors.transparent,
+        collapsedBackgroundColor: theme.colorScheme.surfaceContainer
+            .withAlpha(0),
+        backgroundColor: theme.colorScheme.surfaceContainer,
+        shape: RoundedRectangleBorder(borderRadius: .all(.circular(8))),
         childrenPadding: horizontalPadding16,
         children: <Widget>[
           _AmiiboTile(
@@ -412,8 +415,10 @@ class const _CardTile({
         onExpansionChanged: onExpansionChanged,
         iconColor: theme.iconTheme.color,
         textColor: theme.iconTheme.color,
-        collapsedBackgroundColor: Colors.transparent,
-        backgroundColor: Colors.transparent,
+        collapsedBackgroundColor: theme.colorScheme.surfaceContainer
+            .withAlpha(0),
+        backgroundColor: theme.colorScheme.surfaceContainer,
+        shape: RoundedRectangleBorder(borderRadius: .all(.circular(8))),
         childrenPadding: horizontalPadding16,
         children: <Widget>[
           _AmiiboTile(
