@@ -83,25 +83,24 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                     ),
                     Consumer(
                       builder: (context, ref, child) {
-                        final _category = ref.watch(
-                          queryProvider.select(
-                            (q) => q.categoryAttributes.category,
-                          ),
+                        final (isAll, isOwned, isWishlist, isCustom) = ref.watch(
+                          queryProvider.select((q) {
+                            final category = q.categoryAttributes.category;
+                            return (
+                              category == .All,
+                              category == .Owned,
+                              category == .Wishlist,
+                              category == .AmiiboSeries
+                            );
+                          }),
                         );
-                        final isAll = _category == .All;
-                        final isOwned = _category == .Owned;
-                        final isWishlist = _category == .Wishlist;
-                        final hidden = ref.watch(hiddenCategoryProvider);
-                        final isFiguresShown =
-                            hidden == null || hidden != .Figures;
-                        final isCardsShown = hidden == null || hidden != .Cards;
                         return SliverPadding(
                           padding: horizontalPadding8,
                           sliver: SliverList(
                             delegate: SliverChildListDelegate([
                               _CustomTile(
                                 onTap: () => _onTapTile(.AmiiboSeries),
-                                category: _category,
+                                isCustom: isCustom,
                               ),
                               gap4,
                               ListTile(
@@ -149,28 +148,21 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                                 ),
                                 selected: isAll,
                               ),
-                              if (isFiguresShown) ...[
-                                gap4,
-                                _FigureTile(
-                                  category: _category,
-                                  expanded: _figureExpand,
-                                  onExpansionChanged: figureExpand,
-                                  onTap: _onTapTile,
-                                ),
-                              ],
-                              if (isCardsShown) ...[
-                                gap4,
-                                CardTile(
-                                  category: _category,
-                                  expanded: _cardExpand,
-                                  onExpansionChanged: cardExpand,
-                                  onTap: _onTapTile,
-                                ),
-                              ],
                             ]),
                           ),
                         );
                       },
+                    ),
+                    sliverGap4,
+                    SliverPadding(
+                      padding: horizontalPadding8,
+                      sliver: _GameSeriesTile(
+                        expandedCards: _cardExpand,
+                        expandedFigures: _figureExpand,
+                        onCardExpansionChanged: cardExpand,
+                        onFigureExpansionChanged: figureExpand,
+                        onTap: _onTapTile,
+                      ),
                     ),
                   ],
                 ),
@@ -250,11 +242,8 @@ class const _HeaderDrawer() extends ConsumerWidget {
 
 class const _CustomTile({
   required final VoidCallback onTap,
-  required final AmiiboCategory category,
+  required final bool isCustom,
 }) extends ConsumerWidget {
-  final bool isCustom;
-
-  this : isCustom = category == .AmiiboSeries;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -293,8 +282,40 @@ class const _CustomTile({
   }
 }
 
+class const _GameSeriesTile({
+  required final bool expandedFigures,
+  required final bool expandedCards,
+  required final ValueChanged<bool> onFigureExpansionChanged,
+  required final ValueChanged<bool> onCardExpansionChanged,
+  required final void Function(AmiiboCategory category, [String? text]) onTap,
+}) extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hidden = ref.watch(hiddenCategoryProvider);
+    final sliver = <Widget>[
+      if (hidden != .Figures)
+        SliverToBoxAdapter(
+          child: _FigureTile(
+            expanded: expandedFigures,
+            onExpansionChanged: onFigureExpansionChanged,
+            onTap: onTap,
+          ),
+        ),
+      if (hidden != .Cards)
+        SliverToBoxAdapter(
+          child: _CardTile(
+            expanded: expandedCards,
+            onExpansionChanged: onCardExpansionChanged,
+            onTap: onTap,
+          ),
+        ),
+    ];
+    if (sliver.length != 1) sliver.insert(1, sliverGap4);
+    return SliverMainAxisGroup(slivers: sliver);
+  }
+}
+
 class const _FigureTile({
-  required final AmiiboCategory category,
   required final bool expanded,
   required final ValueChanged<bool> onExpansionChanged,
   required final void Function(AmiiboCategory category, [String? text]) onTap,
@@ -305,12 +326,12 @@ class const _FigureTile({
     final theme = Theme.of(context);
     final translate = S.of(context);
 
-    final _selectedFigure = ref.watch(
+    final (selectedFigure, isFigure) = ref.watch(
       queryProvider.select((query) {
         final categoryAttributes = query.categoryAttributes;
-        return categoryAttributes.figures.isEmpty
-            ? null
-            : categoryAttributes.figures.first;
+        if (categoryAttributes.category != .Figures) return (null, false);
+        final figures = categoryAttributes.figures;
+        return (figures.isEmpty ? null : figures.first, true);
       }),
     );
     return Material(
@@ -330,7 +351,7 @@ class const _FigureTile({
         children: <Widget>[
           _AmiiboTile(
             name: translate.category(AmiiboCategory.Figures),
-            isSelected: _selectedFigure == null && category == .Figures,
+            isSelected: selectedFigure == null && isFigure,
             icon: const Icon(Icons.all_inclusive, size: 16),
             onTap: () => onTap(.Figures),
           ),
@@ -338,7 +359,7 @@ class const _FigureTile({
             for (final series in snapshot.value)
               _AmiiboTile(
                 name: series,
-                isSelected: category == .Figures && _selectedFigure == series,
+                isSelected: isFigure && selectedFigure == series,
                 onTap: () => onTap(.Figures, series),
               ),
         ],
@@ -347,8 +368,7 @@ class const _FigureTile({
   }
 }
 
-class const CardTile({
-  required final AmiiboCategory category,
+class const _CardTile({
   required final bool expanded,
   required final ValueChanged<bool> onExpansionChanged,
   required final void Function(AmiiboCategory category, [String? text]) onTap,
@@ -359,12 +379,12 @@ class const CardTile({
     final theme = Theme.of(context);
     final translate = S.of(context);
 
-    final _selectedCard = ref.watch(
+    final (selectedCard, isCard) = ref.watch(
       queryProvider.select((query) {
         final categoryAttributes = query.categoryAttributes;
-        return categoryAttributes.cards.isEmpty
-            ? null
-            : categoryAttributes.cards.first;
+        if (categoryAttributes.category != .Cards) return (null, false);
+        final cards = categoryAttributes.cards;
+        return (cards.isEmpty ? null : cards.first, true);
       }),
     );
     return Material(
@@ -382,7 +402,7 @@ class const CardTile({
         children: <Widget>[
           _AmiiboTile(
             name: translate.category(AmiiboCategory.Cards),
-            isSelected: _selectedCard == null && category == .Cards,
+            isSelected: selectedCard == null && isCard,
             icon: const Icon(Icons.all_inclusive, size: 16),
             onTap: () => onTap(.Cards),
           ),
@@ -390,7 +410,7 @@ class const CardTile({
             for (final series in snapshot.value)
               _AmiiboTile(
                 name: series,
-                isSelected: category == .Cards && _selectedCard == series,
+                isSelected: isCard && selectedCard == series,
                 onTap: () => onTap(.Cards, series),
               ),
         ],
