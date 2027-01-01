@@ -19,7 +19,7 @@ class AffiliationLinkDao extends DatabaseAccessor<AppDatabase>
         batch.insertAll(
           country,
           countries,
-          mode: InsertMode.insertOrReplace,
+          mode: .insertOrReplace,
         );
       }
     });
@@ -36,9 +36,9 @@ class AffiliationLinkDao extends DatabaseAccessor<AppDatabase>
     )..orderBy([
         OrderingTerm(
           expression: country.code.equals('us'),
-          mode: OrderingMode.desc,
+          mode: .desc,
         ),
-        OrderingTerm(expression: country.code, mode: OrderingMode.asc),
+        OrderingTerm(expression: country.code, mode: .asc),
       ]);
     return query
         .map((p0) => model.AffiliationLinkReadModel.fromDB(p0.rawData.data))
@@ -65,7 +65,7 @@ class AffiliationLinkDao extends DatabaseAccessor<AppDatabase>
         batch.insertAll(
           affiliationLink,
           links,
-          mode: InsertMode.insertOrReplace,
+          mode: .insertOrReplace,
         );
       }
     });

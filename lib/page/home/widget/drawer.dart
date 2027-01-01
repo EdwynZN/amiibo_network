@@ -83,21 +83,36 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                     ),
                     Consumer(
                       builder: (context, ref, child) {
-                        final (isAll, isOwned, isWishlist, isCustom) = ref.watch(
-                          queryProvider.select((q) {
-                            final category = q.categoryAttributes.category;
-                            return (
-                              category == .All,
-                              category == .Owned,
-                              category == .Wishlist,
-                              category == .AmiiboSeries
+                        final (isAll, isOwned, isWishlist, isCustom) = ref
+                            .watch(
+                              queryProvider.select((q) {
+                                final category = q.categoryAttributes.category;
+                                return (
+                                  category == .All,
+                                  category == .Owned,
+                                  category == .Wishlist,
+                                  category == .AmiiboSeries,
+                                );
+                              }),
                             );
-                          }),
-                        );
                         return SliverPadding(
                           padding: horizontalPadding8,
                           sliver: SliverList(
                             delegate: SliverChildListDelegate([
+                              ListTile(
+                                onTap: () => _onTapTile(.All),
+                                leading: const ImageIcon(
+                                  AssetImage(NetworkIcons.all),
+                                ),
+                                title: Text(
+                                  translate.category(AmiiboCategory.All),
+                                  style: isAll
+                                      ? const TextStyle(fontWeight: .bold)
+                                      : null,
+                                ),
+                                selected: isAll,
+                              ),
+                              gap4,
                               _CustomTile(
                                 onTap: () => _onTapTile(.AmiiboSeries),
                                 isCustom: isCustom,
@@ -136,18 +151,6 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                                     preferencesExtension.onWishPrimary,
                                 selected: isWishlist,
                               ),
-                              gap4,
-                              ListTile(
-                                onTap: () => _onTapTile(.All),
-                                leading: const Icon(Icons.all_inclusive),
-                                title: Text(
-                                  translate.category(AmiiboCategory.All),
-                                  style: isAll
-                                      ? const TextStyle(fontWeight: .bold)
-                                      : null,
-                                ),
-                                selected: isAll,
-                              ),
                             ]),
                           ),
                         );
@@ -168,7 +171,7 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
                 ),
               ),
             ),
-            const Divider(height: 1),
+            const Divider(endIndent: 16, indent: 16),
             ListTile(
               shape: const ContinuousRectangleBorder(),
               dense: true,
@@ -207,13 +210,25 @@ class _AmiiboTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      padding: const .symmetric(vertical: 2),
       child: ListTile(
+        visualDensity: .comfortable,
+        horizontalTitleGap: 12,
         leading: CircleAvatar(
           backgroundColor: theme.colorScheme.secondary,
           foregroundColor: theme.colorScheme.onSecondary,
-          radius: 12.0,
-          child: icon ?? Text(name[0]),
+          radius: 12,
+          child: Padding(
+            padding: const .all(4.0),
+            child: FittedBox(
+              fit: .scaleDown,
+              child: icon ??
+                  Text(
+                    name.characters.first.toUpperCase(),
+                    style: const TextStyle(fontWeight: .bold),
+                  ),
+            ),
+          ),
         ),
         title: Text(
           name,
@@ -233,8 +248,8 @@ class const _HeaderDrawer() extends ConsumerWidget {
     final themeMode = ref.watch(themeModeProvider);
     final color = colorOnThemeMode(themeMode, mediaBrightness);
     return DrawerHeader(
-      padding: EdgeInsets.zero,
-      margin: EdgeInsets.zero,
+      padding: .zero,
+      margin: .zero,
       child: Image.asset(NetworkIcons.iconApp, fit: .fitHeight, color: color),
     );
   }
@@ -244,13 +259,12 @@ class const _CustomTile({
   required final VoidCallback onTap,
   required final bool isCustom,
 }) extends ConsumerWidget {
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final translate = S.of(context);
     return ListTile(
       onTap: onTap,
-      leading: const Icon(Icons.dashboard_customize_rounded),
+      leading: const ImageIcon(AssetImage(NetworkIcons.custom)),
       title: Text(
         translate.category(AmiiboCategory.AmiiboSeries),
         style: isCustom ? const TextStyle(fontWeight: .bold) : null,
@@ -348,11 +362,12 @@ class const _FigureTile({
         textColor: theme.iconTheme.color,
         collapsedBackgroundColor: Colors.transparent,
         backgroundColor: Colors.transparent,
+        childrenPadding: horizontalPadding16,
         children: <Widget>[
           _AmiiboTile(
             name: translate.category(AmiiboCategory.Figures),
             isSelected: selectedFigure == null && isFigure,
-            icon: const Icon(Icons.all_inclusive, size: 16),
+            icon: const ImageIcon(AssetImage(NetworkIcons.all)),
             onTap: () => onTap(.Figures),
           ),
           if (snapshot is AsyncData<List<String>>)
@@ -399,11 +414,12 @@ class const _CardTile({
         textColor: theme.iconTheme.color,
         collapsedBackgroundColor: Colors.transparent,
         backgroundColor: Colors.transparent,
+        childrenPadding: horizontalPadding16,
         children: <Widget>[
           _AmiiboTile(
             name: translate.category(AmiiboCategory.Cards),
             isSelected: selectedCard == null && isCard,
-            icon: const Icon(Icons.all_inclusive, size: 16),
+            icon: const ImageIcon(AssetImage(NetworkIcons.all)),
             onTap: () => onTap(.Cards),
           ),
           if (snapshot is AsyncData<List<String>>)
