@@ -174,16 +174,18 @@ class _CollectionDrawerState extends ConsumerState<CollectionDrawer> {
             const Divider(endIndent: 16, indent: 16),
             ListTile(
               shape: const ContinuousRectangleBorder(),
+              contentPadding: horizontalPadding16,
               dense: true,
               onTap: () {
                 final router = GoRouter.of(context);
                 Navigator.pop(context);
                 router.push(settingsRoute);
               },
-              leading: const Icon(Icons.settings),
+              leading: const ImageIcon(AssetImage(NetworkIcons.settings)),
               title: Text(translate.settings),
               trailing: ThemeButton(openDialog: true),
             ),
+            gap4,
           ],
         ),
       ),
@@ -409,7 +411,7 @@ class const _CardTile({
       clipBehavior: .antiAlias,
       type: .transparency,
       child: ExpansionTile(
-        leading: const Icon(Icons.view_carousel),
+        leading: const ImageIcon(AssetImage(NetworkIcons.cards)),
         title: Text(translate.cards),
         initiallyExpanded: expanded,
         onExpansionChanged: onExpansionChanged,

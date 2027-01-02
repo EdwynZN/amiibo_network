@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
@@ -337,7 +338,7 @@ class _AppBarState extends State<_AppBar> {
 
     Widget child = ListTileTheme(
       contentPadding: .zero,
-      horizontalTitleGap: 0.0,
+      horizontalTitleGap: 0,
       iconColor: theme.iconTheme.color,
       textColor: theme.textTheme.titleLarge!.color,
       dense: true,
@@ -348,7 +349,8 @@ class _AppBarState extends State<_AppBar> {
         shape: const StadiumBorder(),
         clipBehavior: .hardEdge,
         child: ListTile(
-          contentPadding: const .symmetric(horizontal: 8),
+          contentPadding: horizontalPadding8,
+          titleTextStyle: appbarTheme.titleTextStyle,
           leading:
               widget.leading ?? (useCloseButton ? CloseButton() : BackButton()),
           title: widget.title == null

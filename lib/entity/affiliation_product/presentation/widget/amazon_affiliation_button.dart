@@ -64,9 +64,7 @@ class const AmazonAffiliationIconButton({super.key})
     );
     final list = asyncSelected.value;
     final hide = list == null || list.isEmpty;
-    if (hide) {
-      return const SizedBox();
-    }
+    if (hide) return const SizedBox();
     final style = ElevatedButtonTheme.of(context).style;
     return IconButton.filledTonal(
       style: ButtonStyle(

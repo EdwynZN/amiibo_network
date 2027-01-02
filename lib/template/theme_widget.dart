@@ -42,38 +42,22 @@ class ThemeButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final themeData = Theme.of(context);
     final themeMode = ref.watch(themeModeProvider);
-    return DecoratedBox(
-      decoration: ShapeDecoration(
-        shape: const CircleBorder(),
-        color: ElevationOverlay.applySurfaceTint(
-          themeData.scaffoldBackgroundColor,
-          themeData.colorScheme.primary,
-          12.0,
-        ),
+    return IconButton.filledTonal(
+      icon: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 800),
+        reverseDuration: const Duration(milliseconds: 400),
+        switchInCurve: Curves.easeInOutBack,
+        switchOutCurve: Curves.easeOutBack,
+        transitionBuilder: (child, animation) {
+          return RotationTransition(
+            turns: animation,
+            child: FadeTransition(opacity: animation, child: child),
+          );
+        },
+        child: _selectWidget(themeMode, themeData.colorScheme.onSurface),
       ),
-      child: InkResponse(
-        splashFactory: InkSparkle.splashFactory,
-        containedInkWell: true,
-        customBorder: const CircleBorder(),
-        child: Padding(
-          padding: const EdgeInsets.all(6.0),
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 800),
-            reverseDuration: const Duration(milliseconds: 400),
-            switchInCurve: Curves.easeInOutBack,
-            switchOutCurve: Curves.easeOutBack,
-            transitionBuilder: (child, animation) {
-              return RotationTransition(
-                turns: animation,
-                child: FadeTransition(opacity: animation, child: child),
-              );
-            },
-            child: _selectWidget(themeMode, themeData.colorScheme.onSurface),
-          ),
-        ),
-        onLongPress: openDialog ? () => dialog(context) : null,
-        onTap: ref.read(themeModeProvider.notifier).toggleThemeMode,
-      ),
+      onLongPress: openDialog ? () => dialog(context) : null,
+      onPressed: ref.read(themeModeProvider.notifier).toggleThemeMode,
     );
   }
 }

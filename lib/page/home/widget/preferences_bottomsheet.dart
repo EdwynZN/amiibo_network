@@ -114,8 +114,8 @@ class _BottomSheetSort extends StatelessWidget {
                                 return SegmentedButton<HiddenType>(
                                   emptySelectionAllowed: false,
                                   multiSelectionEnabled: true,
-                                  segments: <ButtonSegment<HiddenType>>[
-                                    ButtonSegment<HiddenType>(
+                                  segments: [
+                                    ButtonSegment(
                                       value: HiddenType.Figures,
                                       label: Text(translate.figures),
                                       icon: const ImageIcon(
@@ -124,13 +124,15 @@ class _BottomSheetSort extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                    ButtonSegment<HiddenType>(
-                                      value: HiddenType.Cards,
+                                    ButtonSegment(
+                                      value: .Cards,
                                       label: Text(translate.cards),
-                                      icon: const Icon(Icons.view_carousel),
+                                      icon: const ImageIcon(
+                                        AssetImage(NetworkIcons.cards),
+                                      ),
                                     ),
                                   ],
-                                  selected: <HiddenType>{
+                                  selected: {
                                     if (category != HiddenType.Figures)
                                       HiddenType.Figures,
                                     if (category != HiddenType.Cards)
@@ -139,10 +141,9 @@ class _BottomSheetSort extends StatelessWidget {
                                   onSelectionChanged: (newSelection) {
                                     HiddenType? newCategory;
                                     if (newSelection.length == 1) {
-                                      newCategory =
-                                          newSelection.first == HiddenType.Cards
-                                          ? HiddenType.Figures
-                                          : HiddenType.Cards;
+                                      newCategory = newSelection.first == .Cards
+                                          ? .Figures
+                                          : .Cards;
                                     }
                                     ref
                                         .read(personalProvider.notifier)

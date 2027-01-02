@@ -908,8 +908,7 @@
       "eu": "20160318",
       "jp": "20160324",
       "na": "20160610",
-      "type": "Figure",
-      "cardNumber": 1
+      "type": "Figure"
     },
     {
       "key": 71,
@@ -1071,8 +1070,7 @@
       "eu": "20151120",
       "jp": "20151121",
       "na": "20151113",
-      "type": "Figure",
-      "cardNumber": 4
+      "type": "Figure"
     },
     {
       "key": 83,
@@ -1113,8 +1111,7 @@
       "eu": "20160318",
       "jp": "20160324",
       "na": "20160318",
-      "type": "Figure",
-      "cardNumber": 15
+      "type": "Figure"
     },
     {
       "key": 86,
@@ -1211,8 +1208,7 @@
       "eu": "20151120",
       "jp": "20151121",
       "na": "20151113",
-      "type": "Figure",
-      "cardNumber": 3
+      "type": "Figure"
     },
     {
       "key": 93,
@@ -1253,8 +1249,7 @@
       "eu": "20151120",
       "jp": "20151121",
       "na": "20151113",
-      "type": "Figure",
-      "cardNumber": 7
+      "type": "Figure"
     },
     {
       "key": 96,
@@ -1281,8 +1276,7 @@
       "eu": "20151120",
       "jp": "20151121",
       "na": "20151113",
-      "type": "Figure",
-      "cardNumber": 8
+      "type": "Figure"
     },
     {
       "key": 98,
@@ -1309,8 +1303,7 @@
       "eu": "20151120",
       "jp": "20151121",
       "na": "20151113",
-      "type": "Figure",
-      "cardNumber": 5
+      "type": "Figure"
     },
     {
       "key": 100,
@@ -1351,8 +1344,7 @@
       "eu": "20160318",
       "jp": "20160324",
       "na": "20160318",
-      "type": "Figure",
-      "cardNumber": 14
+      "type": "Figure"
     },
     {
       "key": 103,
@@ -1379,8 +1371,7 @@
       "eu": "20160129",
       "jp": "20151217",
       "na": "20160122",
-      "type": "Figure",
-      "cardNumber": 11
+      "type": "Figure"
     },
     {
       "key": 105,
@@ -1477,8 +1468,7 @@
       "eu": "20160129",
       "jp": "20151217",
       "na": "20160122",
-      "type": "Figure",
-      "cardNumber": 9
+      "type": "Figure"
     },
     {
       "key": 112,
@@ -1505,8 +1495,7 @@
       "eu": "20160129",
       "jp": "20151217",
       "na": "20160122",
-      "type": "Figure",
-      "cardNumber": 10
+      "type": "Figure"
     },
     {
       "key": 114,
@@ -1533,8 +1522,7 @@
       "eu": "20160129",
       "jp": "20151217",
       "na": "20160122",
-      "type": "Figure",
-      "cardNumber": 12
+      "type": "Figure"
     },
     {
       "key": 116,
@@ -1575,8 +1563,7 @@
       "eu": "20160318",
       "jp": "20160324",
       "na": "20160318",
-      "type": "Figure",
-      "cardNumber": 16
+      "type": "Figure"
     },
     {
       "key": 119,
@@ -2065,8 +2052,7 @@
       "eu": "20151120",
       "jp": "20151121",
       "na": "20151122",
-      "type": "Figure",
-      "cardNumber": 6
+      "type": "Figure"
     },
     {
       "key": 154,
@@ -13124,5 +13110,5 @@
       "type": "Figure"
     }
   ],
-  "lastUpdated": "2026-12-12T09:00:00.000Z"
+  "lastUpdated": "2026-12-29T09:00:00.000Z"
 }
