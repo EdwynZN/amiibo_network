@@ -159,7 +159,7 @@ class _AnimatedSelectedListTileState
         (cb) => Selection(activated: cb.isNotEmpty, selected: cb.contains(id)),
       ),
     );
-    Color color = theme.colorScheme.surface;
+    Color color = theme.colorScheme.surfaceContainerLowest;
     InteractiveInkFeatureFactory splashFactory =
         InkSparkle.constantTurbulenceSeedSplashFactory;
     if (select.selected) {
@@ -249,7 +249,7 @@ class _AnimatedSelectedListTileState
     );
 
     return Card(
-      elevation: 0.0,
+      elevation: 0,
       borderOnForeground: true,
       clipBehavior: .hardEdge,
       color: color,
