@@ -28,7 +28,7 @@ extension AmiibroInfoDetailDriftMapper on AmiiboCollectionDetailDriftDto {
         au: au,
         eu: eu,
         jp: jp,
-        cardNumber: cardNumber,
+        cardNumber: type == 'Card' ? cardNumber : null,
       ),
       bundles: .unmodifiableOf(
         bundles.map((e) {
@@ -67,7 +67,7 @@ extension AmiibroInfoDriftMapper on AmiiboCollectionDriftDto {
       name: name,
       image: image,
       series: amiiboSeries,
-      cardNumber: cardNumber,
+      cardNumber: type == 'Card' ? cardNumber : null,
       userAttributes: userAttributes,
     );
   }

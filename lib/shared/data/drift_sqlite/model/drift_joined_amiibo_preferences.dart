@@ -64,7 +64,7 @@ abstract class AmiiboDriftModel with _$AmiiboDriftModel {
         jp: jp,
         na: na,
         type: type,
-        cardNumber: cardNumber,
+        cardNumber: type == 'Card' ? cardNumber : null,
         image: image,
       ),
     );
