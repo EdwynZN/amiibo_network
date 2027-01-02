@@ -114,7 +114,10 @@ class const FeatureListWidget({super.key}) extends ConsumerWidget {
                             return SegmentedButton<HiddenType>(
                               style: .new(
                                 alignment: .center,
-                                visualDensity: .comfortable,
+                                visualDensity: .new(
+                                  horizontal: 2,
+                                  vertical: -2,
+                                ),
                                 backgroundColor: .fromMap({
                                   WidgetState.pressed: theme.colorScheme.primary
                                       .withAlpha(32),

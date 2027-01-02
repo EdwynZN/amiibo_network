@@ -1,5 +1,4 @@
 import 'package:amiibo_network/shared/generated/l10n.dart';
-import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FeatureDisableMessageCard extends StatelessWidget {
@@ -10,10 +9,11 @@ class FeatureDisableMessageCard extends StatelessWidget {
     final S translate = S.of(context);
     final ThemeData theme = Theme.of(context);
     return Card(
-      margin: verticalPadding8,
+      margin: const .only(bottom: 4),
       color: theme.colorScheme.tertiaryContainer,
+      shape: RoundedRectangleBorder(borderRadius: .all(.circular(12))),
       child: Padding(
-        padding: allPadding8,
+        padding: const .symmetric(horizontal: 16, vertical: 8),
         child: Text.rich(
           TextSpan(
             children: [
