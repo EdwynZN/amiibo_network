@@ -1,15 +1,11 @@
-import 'package:amiibo_network/app/state/user_preferences/lock_provider.dart';
-import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:amiibo_network/app/state/theme/service/theme_mode_scheme_repository.dart';
-import 'package:amiibo_network/app/state/amiibo/amiibo_information.dart';
+import 'package:amiibo_network/app/state/user_preferences/preferences_provider.dart';
 import 'package:amiibo_network/entity/amiibo_info/model/amiibo_user_collection_attributes.dart';
 import 'package:amiibo_network/feature/collection/application/input/update_collection_input.dart';
 import 'package:amiibo_network/feature/collection/infrastructure/configuration/configuration.dart';
 import 'package:amiibo_network/page/detail/widget/owned_bottom_sheet.dart';
 import 'package:amiibo_network/shared/generated/l10n.dart';
-import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:amiibo_network/shared/utils/theme_extensions.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,34 +36,6 @@ Future<UserAttributes?> _ownedBottomSheet(
   );
 }
 
-class Buttons extends ConsumerWidget {
-  const Buttons({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final key = ref.watch(keyAmiiboProvider);
-    final asyncAmiibo = ref.watch(detailAmiiboProvider(key));
-    final isLock = ref.watch(lockProvider);
-    final value = asyncAmiibo.asData?.value;
-    return Row(
-      mainAxisAlignment: .center,
-      children: <Widget>[
-        OwnButton(
-          amiiboId: value?.id,
-          attributes: value?.details.userAttributes,
-          isLock: isLock,
-        ),
-        gap24,
-        WishButton(
-          amiiboId: value?.id,
-          isActive: value?.details.userAttributes is WishedUserAttributes,
-          isLock: isLock,
-        ),
-      ],
-    );
-  }
-}
-
 class WishButton extends ConsumerWidget {
   const WishButton({
     required this.amiiboId,
@@ -95,8 +63,8 @@ class WishButton extends ConsumerWidget {
       selectedIcon: const Icon(iconWished),
       color: preferencesPalette.wishPalette.shade70,
       constraints: .tight(size),
-      iconSize: 20,
-      splashRadius: 20,
+      iconSize: 16,
+      splashRadius: 16,
       tooltip: translate.wishTooltip,
       splashColor: color,
       highlightColor: color,
@@ -126,14 +94,12 @@ class OwnButton extends HookConsumerWidget {
     required this.attributes,
     required bool isLock,
     this.size = const .square(40.0),
-    this.title,
     super.key,
   }) : isLock = isLock || amiiboId == null || attributes == null,
        isActive = attributes != null && attributes is OwnedUserAttributes;
 
   final bool isLock;
   final int? amiiboId;
-  final String? title;
   final Size size;
   final bool isActive;
   final UserAttributes? attributes;
@@ -176,32 +142,7 @@ class OwnButton extends HookConsumerWidget {
               ),
             );
           };
-    final state = useWidgetStatesController(
-      values: {if (isActive && !isLock) .selected},
-      keys: [isActive, isLock],
-    );
-    if (title != null) {
-      return ElevatedButton.icon(
-        statesController: state,
-        style: ButtonStyle(
-          tapTargetSize: .padded,
-          shape: WidgetStatePropertyAll(StadiumBorder()),
-          backgroundColor: WidgetStateProperty.fromMap({
-            WidgetState.selected: preferencesPalette.ownPalette.shade70,
-          }),
-          foregroundColor: WidgetStateProperty.fromMap({
-            WidgetState.selected: preferencesPalette.onOwnPrimary,
-          }),
-        ),
-        iconAlignment: .start,
-        icon: isActive
-            ? const Icon(iconOwned)
-            : const Icon(Icons.bookmark_outline_outlined),
-        label: Text(title!),
-        onPressed: onPressed,
-      );
-    }
-
+    
     return IconButton.filledTonal(
       style: const ButtonStyle(tapTargetSize: .padded),
       isSelected: isActive,
@@ -209,8 +150,8 @@ class OwnButton extends HookConsumerWidget {
       selectedIcon: const Icon(iconOwned),
       color: preferencesPalette.ownPalette.shade70,
       constraints: .tight(size),
-      iconSize: 20,
-      splashRadius: 20,
+      iconSize: 16,
+      splashRadius: 16,
       tooltip: translate.ownTooltip,
       splashColor: color,
       highlightColor: color,

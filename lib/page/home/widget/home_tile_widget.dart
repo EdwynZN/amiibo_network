@@ -1,9 +1,8 @@
-import 'package:amiibo_network/entity/amiibo_info/model/amiibo_user_collection_attributes.dart';
 import 'package:amiibo_network/entity/amiibo_info/model/amiibo_info.dart';
+import 'package:amiibo_network/entity/amiibo_info/model/amiibo_user_collection_attributes.dart';
 import 'package:amiibo_network/page/detail/widget/amiibo_button_toggle.dart';
 import 'package:amiibo_network/page/home/controller/select_provider.dart';
 import 'package:amiibo_network/page/home/model/selection.dart';
-import 'package:amiibo_network/shared/generated/l10n.dart';
 import 'package:amiibo_network/shared/utils/amiibo_asset_util.dart';
 import 'package:amiibo_network/shared/utils/gap_helper.dart';
 import 'package:go_router/go_router.dart';
@@ -56,7 +55,7 @@ class _AnimatedSelectionState<T extends AnimatedSelection>
 
     final bool disable = widget.ignore || select.activated;
     final isWishActive = amiibo.userAttributes is WishedUserAttributes;
-    const size = Size.square(48.0);
+    const size = Size.square(48);
     final buttons = Padding(
       padding: const .fromLTRB(4, 0, 4, 4),
       child: Row(
@@ -193,7 +192,6 @@ class _AnimatedSelectedListTileState
             amiiboId: id,
             isLock: disable,
             attributes: amiibo.userAttributes,
-            title: S.of(context).ownTooltip,
           ),
         ),
         WishButton(amiiboId: id, isLock: disable, isActive: isWishActive),
