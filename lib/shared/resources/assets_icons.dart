@@ -5,6 +5,18 @@ class NetworkIcons {
 
   static const String amiiboImageUnavailable =
       'assets/images/amiibo_image_unavailable.webp';
+  static const String amiiboSilhouetteInkling =
+      'assets/images/amiibo_silhouette_inkling.webp';
+  static const String amiiboSilhouetteKirby =
+      'assets/images/amiibo_silhouette_kirby.webp';
+  static const String amiiboSilhouetteMario =
+      'assets/images/amiibo_silhouette_mario.webp';
+  static const String amiiboSilhouettePikachu =
+      'assets/images/amiibo_silhouette_pikachu.webp';
+  static const String amiiboSilhouetteSamus =
+      'assets/images/amiibo_silhouette_samus.webp';
+  static const String amiiboSilhouetteZelda =
+      'assets/images/amiibo_silhouette_zelda.webp';
   static const String au = 'assets/images/au.webp';
   static const String dsPlatform = 'assets/images/ds_platform.webp';
   static const String eu = 'assets/images/eu.webp';

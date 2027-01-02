@@ -6,6 +6,12 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('assets_icons assets test', () {
     expect(File(NetworkIcons.amiiboImageUnavailable).existsSync(), isTrue);
+    expect(File(NetworkIcons.amiiboSilhouetteInkling).existsSync(), isTrue);
+    expect(File(NetworkIcons.amiiboSilhouetteKirby).existsSync(), isTrue);
+    expect(File(NetworkIcons.amiiboSilhouetteMario).existsSync(), isTrue);
+    expect(File(NetworkIcons.amiiboSilhouettePikachu).existsSync(), isTrue);
+    expect(File(NetworkIcons.amiiboSilhouetteSamus).existsSync(), isTrue);
+    expect(File(NetworkIcons.amiiboSilhouetteZelda).existsSync(), isTrue);
     expect(File(NetworkIcons.au).existsSync(), isTrue);
     expect(File(NetworkIcons.dsPlatform).existsSync(), isTrue);
     expect(File(NetworkIcons.eu).existsSync(), isTrue);
